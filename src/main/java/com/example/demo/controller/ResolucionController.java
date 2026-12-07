@@ -7,6 +7,9 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name = "Resoluciones", description = "Resoluciones de facturación")
 @RestController
 @RequestMapping("/api/resoluciones")
 public class ResolucionController {

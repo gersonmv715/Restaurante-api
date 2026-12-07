@@ -6,7 +6,9 @@ import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
+@Tag(name = "Clientes", description = "Clientes para la factura electrónica")
 @RestController
 @RequestMapping("/api/clientes")
 public class ClienteController {
