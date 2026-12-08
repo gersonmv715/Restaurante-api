@@ -1,0 +1,731 @@
+From e398f73451f362f50c6502e9a8b72450b2560006 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 7 Dec 2026 14:23:40 -0500
+Subject: [PATCH] =?UTF-8?q?feat:=20agregar=20registro=20y=20login=20con=20?=
+ =?UTF-8?q?JWT=20y=20contrase=C3=B1a=20encriptada?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- Entidad Usuario (correo único, password write-only, relación a Rol)
+- Registro (/api/auth/registro) y login (/api/auth/login) con BCrypt + JWT
+- SecurityConfig: rutas de auth y swagger públicas, el resto requiere Bearer token
+- GlobalExceptionHandler: no existía, ahora las excepciones de negocio
+  (404/409/400) y de autenticación (401) devuelven el status correcto
+  en vez de un 500 genérico
+- Script SQL para crear la tabla usuarios (ddl-auto=validate no la crea)
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01MGVTtnMQZD8opz4cgviWpJ
+---
+ pom.xml                                       | 27 ++++++
+ .../com/example/demo/Dto/AuthResponse.java    |  9 ++
+ .../com/example/demo/Dto/LoginRequest.java    | 11 +++
+ .../com/example/demo/Dto/RegisterRequest.java | 22 +++++
+ .../example/demo/config/SecurityConfig.java   | 68 ++++++++++++++
+ .../demo/controller/AuthController.java       | 40 ++++++++
+ .../java/com/example/demo/entity/Usuario.java | 61 ++++++++++++
+ .../exception/GlobalExceptionHandler.java     | 66 +++++++++++++
+ .../demo/repository/UsuarioRepository.java    | 10 ++
+ .../security/CustomUserDetailsService.java    | 34 +++++++
+ .../example/demo/security/JwtAuthFilter.java  | 60 ++++++++++++
+ .../com/example/demo/security/JwtService.java | 59 ++++++++++++
+ .../com/example/demo/service/AuthService.java | 93 +++++++++++++++++++
+ src/main/resources/application.properties     |  6 +-
+ src/main/resources/db/usuarios.sql            | 13 +++
+ 15 files changed, 578 insertions(+), 1 deletion(-)
+ create mode 100644 src/main/java/com/example/demo/Dto/AuthResponse.java
+ create mode 100644 src/main/java/com/example/demo/Dto/LoginRequest.java
+ create mode 100644 src/main/java/com/example/demo/Dto/RegisterRequest.java
+ create mode 100644 src/main/java/com/example/demo/config/SecurityConfig.java
+ create mode 100644 src/main/java/com/example/demo/controller/AuthController.java
+ create mode 100644 src/main/java/com/example/demo/entity/Usuario.java
+ create mode 100644 src/main/java/com/example/demo/exception/GlobalExceptionHandler.java
+ create mode 100644 src/main/java/com/example/demo/repository/UsuarioRepository.java
+ create mode 100644 src/main/java/com/example/demo/security/CustomUserDetailsService.java
+ create mode 100644 src/main/java/com/example/demo/security/JwtAuthFilter.java
+ create mode 100644 src/main/java/com/example/demo/security/JwtService.java
+ create mode 100644 src/main/java/com/example/demo/service/AuthService.java
+ create mode 100644 src/main/resources/db/usuarios.sql
+
+diff --git a/pom.xml b/pom.xml
+index bef845c..a4aee07 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -69,6 +69,33 @@ https://maven.apache.org/xsd/maven-4.0.0.xsd">
+ 			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+ 			<version>2.8.6</version>
+ 		</dependency>
++
++		<dependency>
++			<groupId>org.springframework.boot</groupId>
++			<artifactId>spring-boot-starter-security</artifactId>
++		</dependency>
++		<dependency>
++			<groupId>org.springframework.security</groupId>
++			<artifactId>spring-security-test</artifactId>
++			<scope>test</scope>
++		</dependency>
++		<dependency>
++			<groupId>io.jsonwebtoken</groupId>
++			<artifactId>jjwt-api</artifactId>
++			<version>0.12.6</version>
++		</dependency>
++		<dependency>
++			<groupId>io.jsonwebtoken</groupId>
++			<artifactId>jjwt-impl</artifactId>
++			<version>0.12.6</version>
++			<scope>runtime</scope>
++		</dependency>
++		<dependency>
++			<groupId>io.jsonwebtoken</groupId>
++			<artifactId>jjwt-jackson</artifactId>
++			<version>0.12.6</version>
++			<scope>runtime</scope>
++		</dependency>
+ 	</dependencies>
+ 
+ 	<build>
+diff --git a/src/main/java/com/example/demo/Dto/AuthResponse.java b/src/main/java/com/example/demo/Dto/AuthResponse.java
+new file mode 100644
+index 0000000..eca0599
+--- /dev/null
++++ b/src/main/java/com/example/demo/Dto/AuthResponse.java
+@@ -0,0 +1,9 @@
++package com.example.demo.Dto;
++
++public record AuthResponse(
++        String token,
++        String tipo,
++        String nombre,
++        String correo,
++        String rol) {
++}
+diff --git a/src/main/java/com/example/demo/Dto/LoginRequest.java b/src/main/java/com/example/demo/Dto/LoginRequest.java
+new file mode 100644
+index 0000000..ba617d9
+--- /dev/null
++++ b/src/main/java/com/example/demo/Dto/LoginRequest.java
+@@ -0,0 +1,11 @@
++package com.example.demo.Dto;
++
++import jakarta.validation.constraints.NotBlank;
++
++public record LoginRequest(
++        @NotBlank(message = "El correo es obligatorio")
++        String correo,
++
++        @NotBlank(message = "La contraseña es obligatoria")
++        String password) {
++}
+diff --git a/src/main/java/com/example/demo/Dto/RegisterRequest.java b/src/main/java/com/example/demo/Dto/RegisterRequest.java
+new file mode 100644
+index 0000000..7d6a507
+--- /dev/null
++++ b/src/main/java/com/example/demo/Dto/RegisterRequest.java
+@@ -0,0 +1,22 @@
++package com.example.demo.Dto;
++
++import jakarta.validation.constraints.Email;
++import jakarta.validation.constraints.NotBlank;
++import jakarta.validation.constraints.Size;
++
++public record RegisterRequest(
++        @NotBlank(message = "El nombre es obligatorio")
++        @Size(max = 100)
++        String nombre,
++
++        @NotBlank(message = "El correo es obligatorio")
++        @Email(message = "El correo no es válido")
++        @Size(max = 120)
++        String correo,
++
++        @NotBlank(message = "La contraseña es obligatoria")
++        @Size(min = 6, max = 100, message = "La contraseña debe tener entre 6 y 100 caracteres")
++        String password,
++
++        String rol) {
++}
+diff --git a/src/main/java/com/example/demo/config/SecurityConfig.java b/src/main/java/com/example/demo/config/SecurityConfig.java
+new file mode 100644
+index 0000000..fa4417a
+--- /dev/null
++++ b/src/main/java/com/example/demo/config/SecurityConfig.java
+@@ -0,0 +1,68 @@
++package com.example.demo.config;
++
++import com.example.demo.security.JwtAuthFilter;
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Configuration;
++import org.springframework.security.authentication.AuthenticationManager;
++import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
++import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
++import org.springframework.security.config.annotation.web.builders.HttpSecurity;
++import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
++import org.springframework.security.config.http.SessionCreationPolicy;
++import org.springframework.security.core.userdetails.UserDetailsService;
++import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
++import org.springframework.security.crypto.password.PasswordEncoder;
++import org.springframework.security.web.SecurityFilterChain;
++import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
++
++@Configuration
++@EnableWebSecurity
++public class SecurityConfig {
++
++    private final JwtAuthFilter jwtAuthFilter;
++    private final UserDetailsService userDetailsService;
++
++    public SecurityConfig(JwtAuthFilter jwtAuthFilter, UserDetailsService userDetailsService) {
++        this.jwtAuthFilter = jwtAuthFilter;
++        this.userDetailsService = userDetailsService;
++    }
++
++    @Bean
++    public PasswordEncoder passwordEncoder() {
++        return new BCryptPasswordEncoder();
++    }
++
++    @Bean
++    public DaoAuthenticationProvider authenticationProvider() {
++        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
++        provider.setUserDetailsService(userDetailsService);
++        provider.setPasswordEncoder(passwordEncoder());
++        return provider;
++    }
++
++    @Bean
++    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
++        return config.getAuthenticationManager();
++    }
++
++    @Bean
++    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
++        http
++                .csrf(csrf -> csrf.disable())
++                .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
++                .authorizeHttpRequests(auth -> auth
++                        .requestMatchers(
++                                "/api/auth/**",
++                                "/v3/api-docs/**",
++                                "/v3/api-docs.yaml",
++                                "/swagger-ui/**",
++                                "/swagger-ui.html"
++                        ).permitAll()
++                        .anyRequest().authenticated()
++                )
++                .authenticationProvider(authenticationProvider())
++                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
++
++        return http.build();
++    }
++}
+diff --git a/src/main/java/com/example/demo/controller/AuthController.java b/src/main/java/com/example/demo/controller/AuthController.java
+new file mode 100644
+index 0000000..fd9b3e7
+--- /dev/null
++++ b/src/main/java/com/example/demo/controller/AuthController.java
+@@ -0,0 +1,40 @@
++package com.example.demo.controller;
++
++import com.example.demo.Dto.AuthResponse;
++import com.example.demo.Dto.LoginRequest;
++import com.example.demo.Dto.RegisterRequest;
++import com.example.demo.service.AuthService;
++import io.swagger.v3.oas.annotations.Operation;
++import io.swagger.v3.oas.annotations.tags.Tag;
++import jakarta.validation.Valid;
++import org.springframework.http.HttpStatus;
++import org.springframework.web.bind.annotation.PostMapping;
++import org.springframework.web.bind.annotation.RequestBody;
++import org.springframework.web.bind.annotation.RequestMapping;
++import org.springframework.web.bind.annotation.ResponseStatus;
++import org.springframework.web.bind.annotation.RestController;
++
++@Tag(name = "Autenticación", description = "Registro e inicio de sesión de usuarios")
++@RestController
++@RequestMapping("/api/auth")
++public class AuthController {
++
++    private final AuthService authService;
++
++    public AuthController(AuthService authService) {
++        this.authService = authService;
++    }
++
++    @Operation(summary = "Registrar un nuevo usuario (la contraseña se guarda encriptada)")
++    @PostMapping("/registro")
++    @ResponseStatus(HttpStatus.CREATED)
++    public AuthResponse registrar(@Valid @RequestBody RegisterRequest request) {
++        return authService.registrar(request);
++    }
++
++    @Operation(summary = "Iniciar sesión y obtener un token JWT")
++    @PostMapping("/login")
++    public AuthResponse login(@Valid @RequestBody LoginRequest request) {
++        return authService.login(request);
++    }
++}
+diff --git a/src/main/java/com/example/demo/entity/Usuario.java b/src/main/java/com/example/demo/entity/Usuario.java
+new file mode 100644
+index 0000000..b0f3404
+--- /dev/null
++++ b/src/main/java/com/example/demo/entity/Usuario.java
+@@ -0,0 +1,61 @@
++package com.example.demo.entity;
++
++import com.fasterxml.jackson.annotation.JsonProperty;
++import jakarta.persistence.Column;
++import jakarta.persistence.Entity;
++import jakarta.persistence.FetchType;
++import jakarta.persistence.GeneratedValue;
++import jakarta.persistence.GenerationType;
++import jakarta.persistence.Id;
++import jakarta.persistence.JoinColumn;
++import jakarta.persistence.ManyToOne;
++import jakarta.persistence.Table;
++import jakarta.validation.constraints.Email;
++import jakarta.validation.constraints.NotBlank;
++import jakarta.validation.constraints.Size;
++
++@Entity
++@Table(name = "usuarios")
++public class Usuario {
++
++    @Id
++    @GeneratedValue(strategy = GenerationType.IDENTITY)
++    private int id;
++
++    @NotBlank(message = "El nombre es obligatorio")
++    @Size(max = 100)
++    private String nombre;
++
++    @NotBlank(message = "El correo es obligatorio")
++    @Email(message = "El correo no es válido")
++    @Size(max = 120)
++    @Column(unique = true)
++    private String correo;
++
++    @NotBlank(message = "La contraseña es obligatoria")
++    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
++    @Column(name = "password", nullable = false, length = 255)
++    private String password;
++
++    @ManyToOne(fetch = FetchType.EAGER, optional = false)
++    @JoinColumn(name = "rol_id", nullable = false)
++    private Rol rol;
++
++    @Column(nullable = false)
++    private boolean habilitado = true;
++
++    public Usuario() {}
++
++    public int getId() { return id; }
++    public void setId(int id) { this.id = id; }
++    public String getNombre() { return nombre; }
++    public void setNombre(String nombre) { this.nombre = nombre; }
++    public String getCorreo() { return correo; }
++    public void setCorreo(String correo) { this.correo = correo; }
++    public String getPassword() { return password; }
++    public void setPassword(String password) { this.password = password; }
++    public Rol getRol() { return rol; }
++    public void setRol(Rol rol) { this.rol = rol; }
++    public boolean isHabilitado() { return habilitado; }
++    public void setHabilitado(boolean habilitado) { this.habilitado = habilitado; }
++}
+diff --git a/src/main/java/com/example/demo/exception/GlobalExceptionHandler.java b/src/main/java/com/example/demo/exception/GlobalExceptionHandler.java
+new file mode 100644
+index 0000000..62a31c2
+--- /dev/null
++++ b/src/main/java/com/example/demo/exception/GlobalExceptionHandler.java
+@@ -0,0 +1,66 @@
++package com.example.demo.exception;
++
++import java.time.LocalDateTime;
++import java.util.LinkedHashMap;
++import java.util.Map;
++import org.springframework.http.HttpStatus;
++import org.springframework.http.ResponseEntity;
++import org.springframework.security.authentication.BadCredentialsException;
++import org.springframework.security.core.AuthenticationException;
++import org.springframework.validation.FieldError;
++import org.springframework.web.bind.MethodArgumentNotValidException;
++import org.springframework.web.bind.annotation.ExceptionHandler;
++import org.springframework.web.bind.annotation.RestControllerAdvice;
++
++@RestControllerAdvice
++public class GlobalExceptionHandler {
++
++    @ExceptionHandler(RecursoNoEncontradoException.class)
++    public ResponseEntity<Object> manejarNoEncontrado(RecursoNoEncontradoException ex) {
++        return construir(HttpStatus.NOT_FOUND, ex.getMessage());
++    }
++
++    @ExceptionHandler(RecursoDuplicadoException.class)
++    public ResponseEntity<Object> manejarDuplicado(RecursoDuplicadoException ex) {
++        return construir(HttpStatus.CONFLICT, ex.getMessage());
++    }
++
++    @ExceptionHandler(DatosInvalidosException.class)
++    public ResponseEntity<Object> manejarDatosInvalidos(DatosInvalidosException ex) {
++        return construir(HttpStatus.BAD_REQUEST, ex.getMessage());
++    }
++
++    @ExceptionHandler(BadCredentialsException.class)
++    public ResponseEntity<Object> manejarCredencialesInvalidas(BadCredentialsException ex) {
++        return construir(HttpStatus.UNAUTHORIZED, ex.getMessage());
++    }
++
++    @ExceptionHandler(AuthenticationException.class)
++    public ResponseEntity<Object> manejarNoAutenticado(AuthenticationException ex) {
++        return construir(HttpStatus.UNAUTHORIZED, "No fue posible autenticar la solicitud.");
++    }
++
++    @ExceptionHandler(MethodArgumentNotValidException.class)
++    public ResponseEntity<Object> manejarValidacion(MethodArgumentNotValidException ex) {
++        Map<String, String> errores = new LinkedHashMap<>();
++        for (FieldError error : ex.getBindingResult().getFieldErrors()) {
++            errores.put(error.getField(), error.getDefaultMessage());
++        }
++        Map<String, Object> body = base(HttpStatus.BAD_REQUEST, "Datos inválidos.");
++        body.put("errores", errores);
++        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
++    }
++
++    private ResponseEntity<Object> construir(HttpStatus status, String mensaje) {
++        return ResponseEntity.status(status).body(base(status, mensaje));
++    }
++
++    private Map<String, Object> base(HttpStatus status, String mensaje) {
++        Map<String, Object> body = new LinkedHashMap<>();
++        body.put("timestamp", LocalDateTime.now());
++        body.put("status", status.value());
++        body.put("error", status.getReasonPhrase());
++        body.put("mensaje", mensaje);
++        return body;
++    }
++}
+diff --git a/src/main/java/com/example/demo/repository/UsuarioRepository.java b/src/main/java/com/example/demo/repository/UsuarioRepository.java
+new file mode 100644
+index 0000000..6d0e71e
+--- /dev/null
++++ b/src/main/java/com/example/demo/repository/UsuarioRepository.java
+@@ -0,0 +1,10 @@
++package com.example.demo.repository;
++
++import com.example.demo.entity.Usuario;
++import java.util.Optional;
++import org.springframework.data.jpa.repository.JpaRepository;
++
++public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
++    Optional<Usuario> findByCorreo(String correo);
++    boolean existsByCorreo(String correo);
++}
+diff --git a/src/main/java/com/example/demo/security/CustomUserDetailsService.java b/src/main/java/com/example/demo/security/CustomUserDetailsService.java
+new file mode 100644
+index 0000000..7fb83fc
+--- /dev/null
++++ b/src/main/java/com/example/demo/security/CustomUserDetailsService.java
+@@ -0,0 +1,34 @@
++package com.example.demo.security;
++
++import com.example.demo.entity.Usuario;
++import com.example.demo.repository.UsuarioRepository;
++import java.util.List;
++import org.springframework.security.core.authority.SimpleGrantedAuthority;
++import org.springframework.security.core.userdetails.User;
++import org.springframework.security.core.userdetails.UserDetails;
++import org.springframework.security.core.userdetails.UserDetailsService;
++import org.springframework.security.core.userdetails.UsernameNotFoundException;
++import org.springframework.stereotype.Service;
++
++@Service
++public class CustomUserDetailsService implements UserDetailsService {
++
++    private final UsuarioRepository usuarioRepository;
++
++    public CustomUserDetailsService(UsuarioRepository usuarioRepository) {
++        this.usuarioRepository = usuarioRepository;
++    }
++
++    @Override
++    public UserDetails loadUserByUsername(String correo) throws UsernameNotFoundException {
++        Usuario usuario = usuarioRepository.findByCorreo(correo)
++                .orElseThrow(() -> new UsernameNotFoundException("No existe un usuario con el correo " + correo));
++
++        return User.builder()
++                .username(usuario.getCorreo())
++                .password(usuario.getPassword())
++                .disabled(!usuario.isHabilitado())
++                .authorities(List.of(new SimpleGrantedAuthority("ROLE_" + usuario.getRol().getNombre().toUpperCase())))
++                .build();
++    }
++}
+diff --git a/src/main/java/com/example/demo/security/JwtAuthFilter.java b/src/main/java/com/example/demo/security/JwtAuthFilter.java
+new file mode 100644
+index 0000000..85fd753
+--- /dev/null
++++ b/src/main/java/com/example/demo/security/JwtAuthFilter.java
+@@ -0,0 +1,60 @@
++package com.example.demo.security;
++
++import jakarta.servlet.FilterChain;
++import jakarta.servlet.ServletException;
++import jakarta.servlet.http.HttpServletRequest;
++import jakarta.servlet.http.HttpServletResponse;
++import java.io.IOException;
++import org.springframework.lang.NonNull;
++import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
++import org.springframework.security.core.context.SecurityContextHolder;
++import org.springframework.security.core.userdetails.UserDetails;
++import org.springframework.security.core.userdetails.UserDetailsService;
++import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
++import org.springframework.stereotype.Component;
++import org.springframework.web.filter.OncePerRequestFilter;
++
++@Component
++public class JwtAuthFilter extends OncePerRequestFilter {
++
++    private final JwtService jwtService;
++    private final UserDetailsService userDetailsService;
++
++    public JwtAuthFilter(JwtService jwtService, UserDetailsService userDetailsService) {
++        this.jwtService = jwtService;
++        this.userDetailsService = userDetailsService;
++    }
++
++    @Override
++    protected void doFilterInternal(@NonNull HttpServletRequest request,
++                                     @NonNull HttpServletResponse response,
++                                     @NonNull FilterChain filterChain) throws ServletException, IOException {
++        String authHeader = request.getHeader("Authorization");
++
++        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
++            filterChain.doFilter(request, response);
++            return;
++        }
++
++        String token = authHeader.substring(7);
++        String correo = null;
++        try {
++            correo = jwtService.extraerCorreo(token);
++        } catch (Exception ex) {
++            // Token inválido, mal formado o expirado: se deja pasar sin autenticar.
++            // El filtro de autorización de Spring Security se encarga de rechazar el acceso.
++        }
++
++        if (correo != null && SecurityContextHolder.getContext().getAuthentication() == null) {
++            UserDetails userDetails = userDetailsService.loadUserByUsername(correo);
++            if (jwtService.esTokenValido(token, userDetails)) {
++                UsernamePasswordAuthenticationToken authToken =
++                        new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
++                authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
++                SecurityContextHolder.getContext().setAuthentication(authToken);
++            }
++        }
++
++        filterChain.doFilter(request, response);
++    }
++}
+diff --git a/src/main/java/com/example/demo/security/JwtService.java b/src/main/java/com/example/demo/security/JwtService.java
+new file mode 100644
+index 0000000..8a444db
+--- /dev/null
++++ b/src/main/java/com/example/demo/security/JwtService.java
+@@ -0,0 +1,59 @@
++package com.example.demo.security;
++
++import io.jsonwebtoken.Claims;
++import io.jsonwebtoken.Jwts;
++import io.jsonwebtoken.security.Keys;
++import java.nio.charset.StandardCharsets;
++import java.util.Date;
++import java.util.function.Function;
++import javax.crypto.SecretKey;
++import org.springframework.beans.factory.annotation.Value;
++import org.springframework.security.core.userdetails.UserDetails;
++import org.springframework.stereotype.Service;
++
++@Service
++public class JwtService {
++
++    @Value("${app.jwt.secret}")
++    private String secret;
++
++    @Value("${app.jwt.expiration-ms}")
++    private long expirationMs;
++
++    public String generarToken(UserDetails userDetails) {
++        Date ahora = new Date();
++        Date expiracion = new Date(ahora.getTime() + expirationMs);
++        return Jwts.builder()
++                .subject(userDetails.getUsername())
++                .issuedAt(ahora)
++                .expiration(expiracion)
++                .signWith(getSigningKey())
++                .compact();
++    }
++
++    public String extraerCorreo(String token) {
++        return extraerClaim(token, Claims::getSubject);
++    }
++
++    public boolean esTokenValido(String token, UserDetails userDetails) {
++        String correo = extraerCorreo(token);
++        return correo.equals(userDetails.getUsername()) && !estaExpirado(token);
++    }
++
++    private boolean estaExpirado(String token) {
++        return extraerClaim(token, Claims::getExpiration).before(new Date());
++    }
++
++    private <T> T extraerClaim(String token, Function<Claims, T> resolver) {
++        Claims claims = Jwts.parser()
++                .verifyWith(getSigningKey())
++                .build()
++                .parseSignedClaims(token)
++                .getPayload();
++        return resolver.apply(claims);
++    }
++
++    private SecretKey getSigningKey() {
++        return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
++    }
++}
+diff --git a/src/main/java/com/example/demo/service/AuthService.java b/src/main/java/com/example/demo/service/AuthService.java
+new file mode 100644
+index 0000000..0d95dc6
+--- /dev/null
++++ b/src/main/java/com/example/demo/service/AuthService.java
+@@ -0,0 +1,93 @@
++package com.example.demo.service;
++
++import com.example.demo.Dto.AuthResponse;
++import com.example.demo.Dto.LoginRequest;
++import com.example.demo.Dto.RegisterRequest;
++import com.example.demo.entity.Rol;
++import com.example.demo.entity.Usuario;
++import com.example.demo.exception.RecursoDuplicadoException;
++import com.example.demo.repository.RolRepository;
++import com.example.demo.repository.UsuarioRepository;
++import com.example.demo.security.JwtService;
++import org.springframework.security.authentication.AuthenticationManager;
++import org.springframework.security.authentication.BadCredentialsException;
++import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
++import org.springframework.security.core.AuthenticationException;
++import org.springframework.security.core.userdetails.UserDetails;
++import org.springframework.security.core.userdetails.UserDetailsService;
++import org.springframework.security.crypto.password.PasswordEncoder;
++import org.springframework.stereotype.Service;
++
++@Service
++public class AuthService {
++
++    private static final String ROL_POR_DEFECTO = "usuario";
++
++    private final UsuarioRepository usuarioRepository;
++    private final RolRepository rolRepository;
++    private final PasswordEncoder passwordEncoder;
++    private final AuthenticationManager authenticationManager;
++    private final UserDetailsService userDetailsService;
++    private final JwtService jwtService;
++
++    public AuthService(UsuarioRepository usuarioRepository,
++                        RolRepository rolRepository,
++                        PasswordEncoder passwordEncoder,
++                        AuthenticationManager authenticationManager,
++                        UserDetailsService userDetailsService,
++                        JwtService jwtService) {
++        this.usuarioRepository = usuarioRepository;
++        this.rolRepository = rolRepository;
++        this.passwordEncoder = passwordEncoder;
++        this.authenticationManager = authenticationManager;
++        this.userDetailsService = userDetailsService;
++        this.jwtService = jwtService;
++    }
++
++    public AuthResponse registrar(RegisterRequest req) {
++        String correo = req.correo().trim().toLowerCase();
++        if (usuarioRepository.existsByCorreo(correo)) {
++            throw new RecursoDuplicadoException("Ya existe un usuario registrado con ese correo.");
++        }
++
++        String nombreRol = (req.rol() == null || req.rol().isBlank())
++                ? ROL_POR_DEFECTO
++                : req.rol().trim().toLowerCase();
++
++        Rol rol = rolRepository.findByNombreIgnoreCase(nombreRol)
++                .orElseGet(() -> {
++                    Rol nuevo = new Rol();
++                    nuevo.setNombre(nombreRol);
++                    return rolRepository.save(nuevo);
++                });
++
++        Usuario usuario = new Usuario();
++        usuario.setNombre(req.nombre().trim());
++        usuario.setCorreo(correo);
++        usuario.setPassword(passwordEncoder.encode(req.password()));
++        usuario.setRol(rol);
++        usuario.setHabilitado(true);
++        usuarioRepository.save(usuario);
++
++        String token = jwtService.generarToken(userDetailsService.loadUserByUsername(correo));
++        return new AuthResponse(token, "Bearer", usuario.getNombre(), usuario.getCorreo(), rol.getNombre());
++    }
++
++    public AuthResponse login(LoginRequest req) {
++        String correo = req.correo().trim().toLowerCase();
++
++        try {
++            authenticationManager.authenticate(
++                    new UsernamePasswordAuthenticationToken(correo, req.password()));
++        } catch (AuthenticationException ex) {
++            throw new BadCredentialsException("Correo o contraseña incorrectos.");
++        }
++
++        Usuario usuario = usuarioRepository.findByCorreo(correo)
++                .orElseThrow(() -> new BadCredentialsException("Correo o contraseña incorrectos."));
++
++        UserDetails userDetails = userDetailsService.loadUserByUsername(correo);
++        String token = jwtService.generarToken(userDetails);
++        return new AuthResponse(token, "Bearer", usuario.getNombre(), usuario.getCorreo(), usuario.getRol().getNombre());
++    }
++}
+diff --git a/src/main/resources/application.properties b/src/main/resources/application.properties
+index 1da64c3..0de26bd 100644
+--- a/src/main/resources/application.properties
++++ b/src/main/resources/application.properties
+@@ -9,4 +9,8 @@ spring.datasource.password=${DB_PASSWORD}
+ spring.jpa.hibernate.ddl-auto=validate
+ spring.jpa.show-sql=true
+ 
+-logging.level.org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping=TRACE
+\ No newline at end of file
++logging.level.org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping=TRACE
++
++# JWT: en producción, definir JWT_SECRET como variable de entorno (minimo 32 caracteres)
++app.jwt.secret=${JWT_SECRET:cambia-este-secreto-por-uno-largo-y-aleatorio-antes-de-produccion}
++app.jwt.expiration-ms=86400000
+\ No newline at end of file
+diff --git a/src/main/resources/db/usuarios.sql b/src/main/resources/db/usuarios.sql
+new file mode 100644
+index 0000000..093fdaa
+--- /dev/null
++++ b/src/main/resources/db/usuarios.sql
+@@ -0,0 +1,13 @@
++-- Ejecutar manualmente contra la base de datos (ddl-auto=validate no crea tablas).
++-- Requiere que la tabla `roles` ya exista.
++
++CREATE TABLE IF NOT EXISTS usuarios (
++    id INT AUTO_INCREMENT PRIMARY KEY,
++    nombre VARCHAR(100) NOT NULL,
++    correo VARCHAR(120) NOT NULL,
++    password VARCHAR(255) NOT NULL,
++    rol_id INT NOT NULL,
++    habilitado TINYINT(1) NOT NULL DEFAULT 1,
++    UNIQUE KEY uk_usuarios_correo (correo),
++    CONSTRAINT fk_usuarios_rol FOREIGN KEY (rol_id) REFERENCES roles (id)
++);
+-- 
+2.43.0
+
