@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | Donde Alfredo</title>
+    <link rel="stylesheet" href="style/styles.css">
+</head>
+<body>
+
+<main class="productos-container">
+
+    <header class="productos-header">
+        <div>
+            <h1>Gestión de productos</h1>
+            <p>Restaurante Donde Alfredo</p>
+        </div>
+
+        <a href="index.html">Volver al inicio</a>
+    </header>
+    <div class="productos-acciones">
+        <button id="btnAgregarProducto" class="btn-agregar">
+            + Agregar producto
+        </button>
+    </div>
+    <section class="productos-resumen">
+        <h2>Inventario del restaurante</h2>
+        <p>Consulta los productos registrados en el sistema.</p>
+        <h3 id="totalProductos">Cargando productos...</h3>
+    </section>
+
+    <section class="productos-tabla">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Producto</th>
+                <th>Descripción</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Disponibilidad</th>
+            </tr>
+            </thead>
+
+            <tbody id="listaProductos">
+            <tr>
+                <td colspan="6">Cargando información...</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- VENTANA PARA AGREGAR PRODUCTOS -->
+    <div id="modalProducto" class="modal-producto">
+
+        <div class="modal-contenido">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Nuevo producto</h2>
+                    <p>Registra un producto en el inventario</p>
+                </div>
+
+                <button type="button" id="btnCerrarModal" class="btn-cerrar">
+                    &times;
+                </button>
+            </div>
+
+            <form id="formProducto">
+
+                <div class="campo-formulario">
+                    <label for="nombreProducto">Nombre del producto</label>
+                    <input type="text" id="nombreProducto"
+                           placeholder="Ej. Sudado montañero" required>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="descripcionProducto">Descripción</label>
+                    <textarea id="descripcionProducto"
+                              placeholder="Descripción del producto"
+                              required></textarea>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="precioProducto">Precio (COP)</label>
+                    <input type="number" id="precioProducto"
+                           min="1" step="1" placeholder="Ej. 48000" required>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="categoriaProducto">Categoría</label>
+                    <select id="categoriaProducto" required>
+                        <option value="">Selecciona una categoría</option>
+                        <option value="plato">Plato</option>
+                        <option value="bebida">Bebida</option>
+                        <option value="postre">Postre</option>
+                        <option value="Acompañantes">Acompañantes</option>
+                    </select>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="disponibleProducto">Disponibilidad</label>
+                    <select id="disponibleProducto">
+                        <option value="true">Disponible</option>
+                        <option value="false">Agotado</option>
+                    </select>
+                </div>
+
+                <div class="modal-botones">
+                    <button type="button" id="btnCancelarProducto"
+                            class="btn-cancelar">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn-guardar">
+                        Guardar producto
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</main>
+
+<script src="js/productos.js"></script>
+
+</body>
+</html>

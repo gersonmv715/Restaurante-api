@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donde Alfredo | Restaurante</title>
+
+    <link rel="stylesheet" href="style/styles.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">♨</div>
+            <h2>Donde Alfredo</h2>
+            <span>RESTAURANTE</span>
+            <div class="brand-line"></div>
+        </div>
+
+        <nav class="menu">
+
+            <p class="menu-title">MENÚ PRINCIPAL</p>
+
+            <a href="#" class="menu-link active">
+                <span>⌂</span> Inicio
+            </a>
+
+            <a href="#" class="menu-link">
+                <span>▤</span> Ventas
+            </a>
+
+            <a href="#" class="menu-link">
+                <span>▣</span> Pedidos
+            </a>
+
+            <a href="#" class="menu-link">
+                <span>♧</span> Mesas
+            </a>
+
+            <p class="menu-title">ADMINISTRACIÓN</p>
+
+            <a href="productos.html" class="menu-link">
+                <span>◈</span> Productos
+            </a>
+
+            <a href="#" class="menu-link">
+                <span>♙</span> Clientes
+            </a>
+
+            <a href="#" class="menu-link">
+                <span>▤</span> Facturación
+            </a>
+
+            <a href="#" class="menu-link">
+                <span>▥</span> Reportes
+            </a>
+
+            <p class="menu-title">CONFIGURACIÓN</p>
+
+            <a href="#" class="menu-link">
+                <span>⚙</span> Usuarios
+            </a>
+
+            <a href="#" class="menu-link">
+                <span>⚙</span> Configuración
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>✦ Tradición que se disfruta</span>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- ENCABEZADO -->
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Bienvenido al sistema de Donde Alfredo</p>
+            </div>
+
+            <div class="admin-info">
+                <div class="admin-avatar">A</div>
+
+                <div>
+                    <strong>Administrador</strong>
+                    <span>Panel administrativo</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- CONTENIDO DEL DASHBOARD -->
+        <section class="dashboard">
+
+            <!-- BANNER PRINCIPAL -->
+            <section class="hero">
+
+                <div class="hero-content">
+                    <span class="hero-subtitle">RESTAURANTE DONDE ALFREDO</span>
+
+                    <h2>Sudado Montañero</h2>
+
+                    <p>Tradición, sabor y calidad en cada plato.</p>
+
+                    <span class="hero-tag">SABOR DE NUESTRA TIERRA</span>
+                </div>
+
+            </section>
+
+
+            <!-- TARJETAS DE INFORMACIÓN -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div>
+                        <p>Ventas del día</p>
+                        <h2 id="totalVentas">$0</h2>
+                        <span>Ingresos registrados</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">🧾</div>
+                    <div>
+                        <p>Pedidos</p>
+                        <h2 id="totalPedidos">0</h2>
+                        <span>Pedidos registrados</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">♧</div>
+                    <div>
+                        <p>Clientes</p>
+                        <h2 id="totalClientes">0</h2>
+                        <span>Clientes registrados</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div>
+                        <p>Ganancia neta</p>
+                        <h2 id="gananciaNeta">$0</h2>
+                        <span>Balance del día</span>
+                    </div>
+                </article>
+
+            </section>
+
+
+            <!-- PANELES INFERIORES -->
+            <section class="content-grid">
+
+                <article class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Actividad reciente</h3>
+                            <p>Últimos movimientos del restaurante</p>
+                        </div>
+                    </div>
+
+                    <div id="actividadReciente" class="empty-state">
+                        <span>📋</span>
+                        <p>No hay movimientos registrados todavía.</p>
+                    </div>
+
+                </article>
+
+
+                <article class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Estado de las mesas</h3>
+                            <p>Disponibilidad del restaurante</p>
+                        </div>
+                    </div>
+
+                    <div class="table-summary">
+
+                        <div class="table-item">
+                            <span class="status-dot available"></span>
+                            <span>Disponibles</span>
+                            <strong id="mesasDisponibles">0</strong>
+                        </div>
+
+                        <div class="table-item">
+                            <span class="status-dot occupied"></span>
+                            <span>Ocupadas</span>
+                            <strong id="mesasOcupadas">0</strong>
+                        </div>
+
+                        <div class="table-item">
+                            <span class="status-dot reserved"></span>
+                            <span>Reservadas</span>
+                            <strong id="mesasReservadas">0</strong>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <footer class="footer">
+                <p>© 2026 Donde Alfredo - Restaurante</p>
+                <span>Tradición que se disfruta</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
