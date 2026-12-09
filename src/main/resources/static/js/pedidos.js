@@ -15,6 +15,8 @@ let productos = [];
 let pedidos = [];
 let carrito = [];
 
+const $ = id => document.getElementById(id);
+
 /* =========================================
    VALIDACIÓN DE SESIÓN Y ROLES
 ========================================= */
@@ -33,8 +35,6 @@ if (!["ADMIN", "MESERO", "COCINA"].includes(rol)) {
 const esAdmin = rol === "ADMIN";
 const esMesero = rol === "MESERO";
 const esCocina = rol === "COCINA";
-
-const $ = id => document.getElementById(id);
 
 /* =========================================
    INFORMACIÓN DEL USUARIO
@@ -467,7 +467,7 @@ function crearBotonPagar(pedidoId) {
 
     boton.addEventListener("click", () => {
 
-        window.location.href = `ventas.html?pedidoId=${pedidoId}`;
+        window.location.href = `ventas.html?pedidoId=${encodeURIComponent(pedidoId)}`;
     });
 
     return boton;
@@ -591,11 +591,13 @@ function dibujarPedidos() {
 
     tbody.innerHTML = "";
 
-    const busqueda = $("buscarPedido").value
-        .trim()
-        .toLowerCase();
+    const busqueda = $("buscarPedido")
+        ? $("buscarPedido").value.trim().toLowerCase()
+        : "";
 
-    const filtro = $("filtroEstado").value;
+    const filtro = $("filtroEstado")
+        ? $("filtroEstado").value
+        : "";
 
     const filtrados = pedidos.filter(pedido => {
 
@@ -647,7 +649,7 @@ function dibujarPedidos() {
         const etiqueta = document.createElement("span");
 
         etiqueta.className =
-            `estado-pedido estado-${pedido.estado}`;
+            `estado-pedido estado-${String(pedido.estado || "").toLowerCase()}`;
 
         etiqueta.textContent =
             String(pedido.estado || "").replaceAll("_", " ");
@@ -712,7 +714,7 @@ function dibujarPedidos() {
             }
         }
 
-        /* NUEVO FLUJO DE PAGO */
+        /* FLUJO DE PAGO */
 
         if (esAdmin || esMesero) {
 
@@ -800,6 +802,27 @@ async function cargarPedidos() {
 
 async function cambiarEstado(id, estado) {
 
+    // PAGADO se gestiona exclusivamente desde ventas.
+    if (estado === "PAGADO") {
+
+        window.location.href =
+            `ventas.html?pedidoId=${encodeURIComponent(id)}`;
+
+        return;
+    }
+
+    // Estados permitidos en el flujo de cocina.
+    if (!["EN_PREPARACION", "LISTO"].includes(estado)) {
+
+        mostrarMensaje(
+            "mensajeLista",
+            "Estado no permitido desde este módulo.",
+            true
+        );
+
+        return;
+    }
+
     try {
 
         await peticion(`/pedidos/${id}/estado`, {
@@ -811,9 +834,10 @@ async function cambiarEstado(id, estado) {
             })
         });
 
-        await cargarPedidos();
-
-        await cargarMesas();
+        await Promise.all([
+            cargarPedidos(),
+            cargarMesas()
+        ]);
 
         mostrarMensaje(
             "mensajeLista",

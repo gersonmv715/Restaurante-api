@@ -1,4 +1,5 @@
 
+
 package com.example.demo.controller;
 
 import com.example.demo.Dto.PedidoDTO;
@@ -14,6 +15,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -72,27 +74,36 @@ public class PedidoController {
         String estado = datos.estado();
 
         if (estado == null || estado.isBlank()) {
-            throw new IllegalArgumentException(
-                    "El estado es obligatorio.");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "El estado es obligatorio."
+            );
         }
 
         estado = estado.trim().toUpperCase();
 
         if (estado.equals("PAGADO")) {
-            throw new IllegalArgumentException(
-                    "Para cobrar un pedido debes registrar la venta desde /api/ventas.");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Para cobrar un pedido debes registrar la venta desde /api/ventas."
+            );
         }
 
         if (rol.equals("ROLE_COCINA")
                 && !estado.equals("EN_PREPARACION")
                 && !estado.equals("LISTO")) {
-            throw new org.springframework.security.access.AccessDeniedException(
-                    "Cocina solo puede cambiar pedidos a preparación o listo.");
+
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Cocina solo puede cambiar pedidos a preparación o listo."
+            );
         }
 
         if (rol.equals("ROLE_MESERO")) {
-            throw new org.springframework.security.access.AccessDeniedException(
-                    "El mesero debe registrar el cobro desde el módulo de ventas.");
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "El mesero debe registrar el cobro desde el módulo de ventas."
+            );
         }
 
         return pedidoService.cambiarEstado(id, estado);
@@ -105,5 +116,3 @@ public class PedidoController {
 
     public record CambiarEstadoRequest(String estado) {}
 }
-
-

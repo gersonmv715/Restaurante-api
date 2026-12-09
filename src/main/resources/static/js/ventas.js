@@ -49,7 +49,6 @@ async function peticion(url, opciones = {}) {
     });
 
     const texto = await respuesta.text();
-
     let datos = null;
 
     if (texto) {
@@ -95,6 +94,7 @@ async function cargarInformacion() {
         cargarClientes();
         dibujarHistorial();
         mostrarResumenPedido();
+
     } catch (error) {
         $("pedidoSelect").innerHTML =
             '<option value="">No se pudo cargar la información</option>';
@@ -118,7 +118,9 @@ function cargarPedidosDisponibles() {
     const idsVendidos = new Set(ventas.map(obtenerPedidoIdVenta));
 
     const disponibles = pedidos.filter(pedido =>
-        pedido.estado?.toUpperCase() === "LISTO" &&
+        ["LISTO", "PENDIENTE"].includes(
+            (pedido.estado || "").toUpperCase()
+        ) &&
         !idsVendidos.has(Number(pedido.id))
     );
 
@@ -126,6 +128,7 @@ function cargarPedidosDisponibles() {
 
     disponibles.forEach(pedido => {
         const opcion = document.createElement("option");
+
         opcion.value = pedido.id;
         opcion.textContent =
             `Pedido #${pedido.id} - ${pedido.codigoMesa || "Sin mesa"} - ${formatoDinero(pedido.total)}`;
@@ -142,7 +145,7 @@ function cargarPedidosDisponibles() {
 
     if (disponibles.length === 0) {
         select.innerHTML =
-            '<option value="">No hay pedidos listos pendientes de cobro</option>';
+            '<option value="">No hay pedidos pendientes de cobro</option>';
     }
 }
 
@@ -153,6 +156,7 @@ function cargarClientes() {
 
     clientes.forEach(cliente => {
         const opcion = document.createElement("option");
+
         opcion.value = cliente.id;
         opcion.textContent =
             `${cliente.nombre} - ${cliente.numeroDocumento}`;
@@ -163,7 +167,6 @@ function cargarClientes() {
 
 function mostrarResumenPedido() {
     const id = Number($("pedidoSelect").value);
-
     const pedido = pedidos.find(p => Number(p.id) === id);
 
     if (!pedido) {
@@ -214,7 +217,6 @@ function cambiarTipoCliente() {
     $("contenedorCliente").classList.toggle("visible", registrado);
 }
 
-
 async function registrarVenta() {
     const pedidoId = Number($("pedidoSelect").value);
     const tipoCliente = $("tipoCliente").value;
@@ -236,6 +238,28 @@ async function registrarVenta() {
         return;
     }
 
+    const pedidoSeleccionado = pedidos.find(
+        pedido => Number(pedido.id) === pedidoId
+    );
+
+    if (!pedidoSeleccionado) {
+        mostrarMensaje("El pedido seleccionado ya no está disponible.", "error");
+        return;
+    }
+
+    if (!["LISTO", "PENDIENTE"].includes(
+        (pedidoSeleccionado.estado || "").toUpperCase()
+    )) {
+        mostrarMensaje("El pedido no está disponible para cobrar.", "error");
+        return;
+    }
+
+    if (ventas.some(venta => obtenerPedidoIdVenta(venta) === pedidoId)) {
+        mostrarMensaje("Este pedido ya tiene una venta registrada.", "error");
+        await cargarInformacion();
+        return;
+    }
+
     const datos = {
         pedidoId,
         clienteId: tipoCliente === "REGISTRADO"
@@ -249,10 +273,14 @@ async function registrarVenta() {
     boton.textContent = "Registrando pago...";
 
     try {
+        // El cobro se registra exclusivamente desde /api/ventas.
+        // No se debe cambiar el estado mediante /api/pedidos/{id}/estado.
         await peticion("/ventas", {
             method: "POST",
             body: JSON.stringify(datos)
         });
+
+        mostrarMensaje("¡Venta registrada correctamente!", "exito");
 
         $("pedidoSelect").value = "";
         $("tipoCliente").value = "CONSUMIDOR_FINAL";
@@ -260,7 +288,6 @@ async function registrarVenta() {
         $("metodoPago").value = "";
 
         cambiarTipoCliente();
-        mostrarResumenPedido();
 
         await cargarInformacion();
 
@@ -270,14 +297,13 @@ async function registrarVenta() {
             window.location.pathname
         );
 
-        mostrarMensaje(
-            "¡Venta registrada correctamente!",
-            "exito"
-        );
-
     } catch (error) {
         mostrarMensaje(error.message, "error");
         console.error("Error registrando venta:", error);
+
+        // Actualizar los datos por si la venta sí se guardó
+        // pero hubo un problema al recibir la respuesta.
+        await cargarInformacion();
 
     } finally {
         boton.disabled = false;
@@ -298,6 +324,7 @@ function dibujarHistorial() {
 
         fila.appendChild(celda);
         cuerpo.appendChild(fila);
+
     } else {
         ventas.forEach(venta => {
             const fila = document.createElement("tr");
@@ -358,6 +385,7 @@ function mostrarMensaje(mensaje, tipo) {
     const elemento = $("mensajeVenta");
 
     elemento.textContent = mensaje;
+
     elemento.style.color =
         tipo === "error" ? "#c0392b" :
             tipo === "exito" ? "#0c604b" : "";

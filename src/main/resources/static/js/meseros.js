@@ -112,9 +112,7 @@ async function cargarMesas() {
         disponibles.forEach(mesa => {
             const opcion = document.createElement("option");
             opcion.value = mesa.id;
-            opcion.textContent =
-                `${mesa.codigo} - ${mesa.zona}`;
-
+            opcion.textContent = `${mesa.codigo} - ${mesa.zona}`;
             $("mesaSelect").appendChild(opcion);
         });
 
@@ -224,8 +222,7 @@ function dibujarCarrito() {
                 <td>${producto.cantidad}</td>
                 <td>${formatoDinero(subtotal)}</td>
                 <td>
-                    <button class="btn-quitar"
-                            data-indice="${indice}">
+                    <button class="btn-quitar" data-indice="${indice}">
                         Quitar
                     </button>
                 </td>
@@ -371,9 +368,8 @@ function dibujarPedidos() {
 
         if (pedido.estado === "LISTO") {
             accion = `
-                <button class="btn-pagar"
-                        data-id="${pedido.id}">
-                    Marcar pagado
+                <button class="btn-pagar" data-id="${pedido.id}">
+                    Cobrar pedido
                 </button>
             `;
         }
@@ -411,27 +407,44 @@ async function cargarPedidos() {
     }
 }
 
-// MARCAR PEDIDO COMO PAGADO
+// COBRAR PEDIDO: REGISTRAR VENTA
 async function cambiarEstado(id) {
-    if (!confirm(`¿Confirmas que el pedido #${id} fue pagado?`)) {
+    if (!confirm(`¿Confirmas que deseas cobrar el pedido #${id}?`)) {
         return;
     }
 
+    const boton = document.querySelector(`.btn-pagar[data-id="${id}"]`);
+
+    if (boton) {
+        boton.disabled = true;
+    }
+
     try {
-        await peticion(`/pedidos/${id}/estado`, {
-            method: "PATCH",
-            body: JSON.stringify({
-                estado: "PAGADO"
-            })
+        const datos = {
+            pedidoId: id,
+            clienteId: null,
+            metodoPago: "EFECTIVO"
+        };
+
+        await peticion("/ventas", {
+            method: "POST",
+            body: JSON.stringify(datos)
         });
 
-        mostrarMensaje("mensajeLista", "Pedido marcado como pagado.");
+        mostrarMensaje(
+            "mensajeLista",
+            `Pedido #${id} cobrado correctamente.`
+        );
 
         await cargarPedidos();
         await cargarMesas();
 
     } catch (error) {
         mostrarMensaje("mensajeLista", error.message, true);
+
+        if (boton) {
+            boton.disabled = false;
+        }
     }
 }
 
