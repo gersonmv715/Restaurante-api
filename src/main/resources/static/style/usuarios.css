@@ -1,0 +1,359 @@
+
+/* =========================================
+   MODULO DE USUARIOS - DONDE ALFREDO
+========================================= */
+
+.usuarios-tabla-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 25px;
+    border: 1px solid rgba(216, 168, 62, 0.18);
+    border-radius: 14px;
+    background: #17251a;
+}
+
+.usuarios-tabla {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.usuarios-tabla thead {
+    background: #203323;
+}
+
+.usuarios-tabla th {
+    padding: 17px 15px;
+    color: #f0c96d;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid rgba(216, 168, 62, 0.25);
+}
+
+.usuarios-tabla td {
+    padding: 16px 15px;
+    color: #e8e8df;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.usuarios-tabla tbody tr {
+    transition: background 0.2s ease;
+}
+
+.usuarios-tabla tbody tr:hover {
+    background: rgba(16, 166, 92, 0.08);
+}
+
+.usuarios-tabla tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Botones de acciones */
+
+.usuarios-tabla td:last-child button {
+    padding: 9px 15px;
+    border: 1px solid rgba(216, 168, 62, 0.35);
+    border-radius: 8px;
+    background: rgba(216, 168, 62, 0.10);
+    color: #f0c96d;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.usuarios-tabla td:last-child button:hover {
+    background: #d8a83e;
+    color: #101710;
+    transform: translateY(-1px);
+}
+
+/* Tarjetas estadísticas */
+
+.stats-grid {
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #17251a;
+    border: 1px solid rgba(216, 168, 62, 0.18);
+    border-radius: 13px;
+    padding: 22px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(216, 168, 62, 0.45);
+}
+
+.stat-card span {
+    color: #9ba99b;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    margin-top: 12px;
+    color: #f0c96d;
+    font-size: 30px;
+}
+
+/* Botón nuevo usuario */
+
+#btnNuevoUsuario {
+    background: #087b43;
+    color: #ffffff;
+    border: 1px solid #10a65c;
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#btnNuevoUsuario:hover {
+    background: #10a65c;
+    transform: translateY(-2px);
+}
+
+/* Mensajes */
+
+.mensaje-usuarios {
+    margin-top: 18px;
+    padding: 10px 14px;
+    color: #f0c96d;
+    font-size: 13px;
+}
+
+/* =========================================
+   MODAL DE USUARIOS
+========================================= */
+
+#modalUsuario {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.78);
+    align-items: center;
+    justify-content: center;
+}
+
+#modalUsuario.activo {
+    display: flex;
+}
+
+#modalUsuario .modal-contenido {
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    background: #17251a;
+    border: 1px solid rgba(216, 168, 62, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+#modalUsuario .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(216, 168, 62, 0.20);
+}
+
+#modalUsuario .modal-header h2 {
+    margin: 0 0 7px;
+    color: #f0c96d;
+    font-size: 21px;
+}
+
+#modalUsuario .modal-header p {
+    margin: 0;
+    color: #9ba99b;
+    font-size: 13px;
+}
+
+#modalUsuario .btn-cerrar {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#modalUsuario .btn-cerrar:hover {
+    background: #a83232;
+}
+
+/* Campos del formulario */
+
+#modalUsuario .campo-formulario {
+    margin-bottom: 19px;
+}
+
+#modalUsuario .campo-formulario label {
+    display: block;
+    margin-bottom: 8px;
+    color: #e8e8df;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#modalUsuario .campo-formulario input,
+#modalUsuario .campo-formulario select {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid rgba(216, 168, 62, 0.25);
+    border-radius: 8px;
+    outline: none;
+    background: #101710;
+    color: #f7f4e9;
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+}
+
+#modalUsuario .campo-formulario input:focus,
+#modalUsuario .campo-formulario select:focus {
+    border-color: #10a65c;
+    box-shadow: 0 0 0 3px rgba(16, 166, 92, 0.12);
+}
+
+#modalUsuario .campo-formulario input::placeholder {
+    color: #758275;
+}
+
+#modalUsuario .campo-formulario select option {
+    background: #17251a;
+    color: #ffffff;
+}
+
+/* Botones del formulario */
+
+#modalUsuario .modal-botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+#modalUsuario .modal-botones button {
+    min-height: 42px;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#modalUsuario .btn-cancelar {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: transparent;
+    color: #e8e8df;
+}
+
+#modalUsuario .btn-cancelar:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+#modalUsuario .btn-guardar {
+    border: 1px solid #10a65c;
+    background: #087b43;
+    color: #ffffff;
+}
+
+#modalUsuario .btn-guardar:hover {
+    background: #10a65c;
+}
+
+#modalUsuario .btn-guardar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Perfil y cierre de sesión */
+
+.topbar .user-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+#btnCerrarSesion {
+    padding: 10px 15px;
+    border: 1px solid rgba(216, 168, 62, 0.3);
+    border-radius: 8px;
+    background: rgba(216, 168, 62, 0.08);
+    color: #f0c96d;
+    cursor: pointer;
+}
+
+#btnCerrarSesion:hover {
+    background: #d8a83e;
+    color: #101710;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .topbar .user-info {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    #btnNuevoUsuario {
+        width: 100%;
+    }
+
+    #modalUsuario .modal-contenido {
+        padding: 20px;
+    }
+
+    #modalUsuario .modal-botones {
+        flex-direction: column-reverse;
+    }
+
+    #modalUsuario .modal-botones button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card h2 {
+        font-size: 25px;
+    }
+
+}

@@ -1,0 +1,307 @@
+
+/* =========================================
+   REPORTES - DONDE ALFREDO
+========================================= */
+
+.reportes-filtros {
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.reportes-filtros h3 {
+    margin-bottom: 7px;
+    font-size: 19px;
+}
+
+.reportes-filtros p {
+    color: #8b9690;
+    font-size: 13px;
+}
+
+.filtros-controles {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.filtros-controles > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filtros-controles label {
+    color: #cbd5ce;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filtros-controles input {
+    min-width: 190px;
+    padding: 12px 14px;
+    border: 1px solid #35443c;
+    border-radius: 9px;
+    background: #17201c;
+    color: #ffffff;
+    outline: none;
+}
+
+.filtros-controles input:focus {
+    border-color: #0fdab5;
+    box-shadow: 0 0 0 3px rgba(15, 218, 181, 0.10);
+}
+
+.btn-principal {
+    min-height: 43px;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 9px;
+    background: #0fdab5;
+    color: #10231d;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-principal:hover {
+    background: #0bc5a3;
+    transform: translateY(-1px);
+}
+
+.btn-principal:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* MENSAJES */
+
+.mensaje-reportes {
+    min-height: 18px;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.mensaje-reportes.exito {
+    color: #0fdab5;
+}
+
+.mensaje-reportes.error {
+    color: #ff6b6b;
+}
+
+/* INDICADORES */
+
+.stats-grid {
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(15, 218, 181, 0.35);
+}
+
+.stat-card h2 {
+    font-size: 25px;
+    margin: 7px 0;
+    color: #ffffff;
+}
+
+.stat-card p {
+    color: #aab5ae;
+}
+
+/* RESULTADOS */
+
+.panel {
+    margin-bottom: 25px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.panel-heading p {
+    color: #8b9690;
+    font-size: 13px;
+}
+
+.reporte-resultado {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.reporte-resultado > div {
+    padding: 18px;
+    background: #17201c;
+    border: 1px solid #2b3932;
+    border-radius: 10px;
+}
+
+.reporte-resultado span {
+    display: block;
+    margin-bottom: 9px;
+    color: #8b9690;
+    font-size: 13px;
+}
+
+.reporte-resultado strong {
+    color: #0fdab5;
+    font-size: 15px;
+}
+
+/* HISTORIAL DE VENTAS */
+
+.panel-reportes {
+    padding: 25px;
+    overflow: hidden;
+}
+
+.panel-reportes .panel-heading {
+    padding-bottom: 17px;
+    border-bottom: 1px solid #2b3932;
+}
+
+#cantidadVentasTabla {
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: rgba(15, 218, 181, 0.10);
+    color: #0fdab5;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+.tabla-reportes {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabla-reportes thead {
+    background: #17201c;
+}
+
+.tabla-reportes th {
+    padding: 15px 14px;
+    color: #0fdab5;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+.tabla-reportes td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #2b3932;
+    color: #d5ded8;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.tabla-reportes tbody tr {
+    transition: background 0.2s;
+}
+
+.tabla-reportes tbody tr:hover {
+    background: rgba(15, 218, 181, 0.06);
+}
+
+.tabla-reportes tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla-reportes td:first-child {
+    color: #0fdab5;
+    font-weight: 700;
+}
+
+.tabla-reportes td:nth-child(5) {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.tabla-reportes td[colspan="6"] {
+    padding: 30px;
+    color: #8b9690;
+    text-align: center;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 30px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .filtros-controles {
+        align-items: stretch;
+    }
+
+    .filtros-controles > div {
+        flex: 1;
+        min-width: 180px;
+    }
+
+    .filtros-controles input {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .reportes-filtros,
+    .panel-reportes {
+        padding: 18px;
+    }
+
+    .filtros-controles {
+        flex-direction: column;
+    }
+
+    .filtros-controles > div,
+    .filtros-controles input,
+    .btn-principal {
+        width: 100%;
+    }
+
+    .reporte-resultado {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card h2 {
+        font-size: 21px;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+    }
+}
+

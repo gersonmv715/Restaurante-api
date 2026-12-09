@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Meseros | Donde Alfredo</title>
+
+    <link rel="stylesheet" href="style/styles.css">
+    <link rel="stylesheet" href="style/meseros.css">
+    <link rel="stylesheet" href="style/botones.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">♨</div>
+            <h2>Donde Alfredo</h2>
+            <span>RESTAURANTE</span>
+            <div class="brand-line"></div>
+        </div>
+
+        <nav class="menu">
+            <p class="menu-title">PANEL DE MESEROS</p>
+
+            <a href="meseros.html" class="menu-link active">
+                <span>▦</span>
+                <span>Mis pedidos</span>
+            </a>
+
+            <a href="pedidos.html" class="menu-link">
+                <span>☷</span>
+                <span>Gestión de pedidos</span>
+            </a>
+
+            <a href="mesas.html" class="menu-link">
+                <span>▤</span>
+                <span>Mesas</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-indicator"></span>
+            Sistema conectado
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Panel de Meseros</h1>
+                <p>Administración de pedidos y atención de mesas</p>
+            </div>
+
+            <div class="user-info">
+                <div>
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <span id="rolUsuario">MESERO</span>
+                </div>
+
+                <button id="btnCerrarSesion" class="btn-cerrar">
+                    Cerrar sesión
+                </button>
+            </div>
+        </header>
+
+        <section class="meseros-resumen">
+
+            <article class="resumen-card">
+                <span>Pedidos registrados</span>
+                <strong id="totalPedidos">0</strong>
+            </article>
+
+            <article class="resumen-card">
+                <span>Pendientes</span>
+                <strong id="pedidosPendientes">0</strong>
+            </article>
+
+            <article class="resumen-card">
+                <span>En preparación</span>
+                <strong id="pedidosPreparacion">0</strong>
+            </article>
+
+            <article class="resumen-card">
+                <span>Listos para entregar</span>
+                <strong id="pedidosListos">0</strong>
+            </article>
+
+        </section>
+
+        <section class="panel-meseros">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Registrar nuevo pedido</h2>
+                    <p>Selecciona una mesa y agrega los productos solicitados.</p>
+                </div>
+            </div>
+
+            <div class="form-pedido">
+
+                <div class="campo-mesero">
+                    <label for="mesaSelect">Seleccionar mesa</label>
+                    <select id="mesaSelect">
+                        <option value="">Cargando mesas...</option>
+                    </select>
+                </div>
+
+                <div class="campo-mesero">
+                    <label for="productoSelect">Seleccionar producto</label>
+                    <select id="productoSelect">
+                        <option value="">Cargando productos...</option>
+                    </select>
+                </div>
+
+                <div class="campo-mesero">
+                    <label for="cantidadProducto">Cantidad</label>
+                    <input type="number" id="cantidadProducto"
+                           min="1" value="1">
+                </div>
+
+                <button id="btnAgregarProducto" class="btn-agregar">
+                    + Agregar
+                </button>
+
+            </div>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                        <th>Acción</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="carritoBody">
+                    <tr>
+                        <td colspan="5">No hay productos agregados.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pedido-total">
+                <span>Total del pedido:</span>
+                <strong id="totalPedido">$0</strong>
+            </div>
+
+            <div class="acciones-pedido">
+                <button id="btnCrearPedido" class="btn-crear">
+                    Registrar pedido
+                </button>
+            </div>
+
+            <p id="mensajePedido" class="mensaje-mesero"></p>
+
+        </section>
+
+        <section class="panel-meseros">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Pedidos del restaurante</h2>
+                    <p>Consulta los pedidos y su estado de preparación.</p>
+                </div>
+
+                <button id="btnActualizarPedidos" class="btn-actualizar">
+                    ↻ Actualizar
+                </button>
+            </div>
+
+            <div class="filtros-meseros">
+                <input type="search" id="buscarPedido"
+                       placeholder="Buscar por número o mesa...">
+
+                <select id="filtroEstado">
+                    <option value="">Todos los estados</option>
+                    <option value="PENDIENTE">Pendientes</option>
+                    <option value="EN_PREPARACION">En preparación</option>
+                    <option value="LISTO">Listos</option>
+                    <option value="PAGADO">Pagados</option>
+                    <option value="CANCELADO">Cancelados</option>
+                </select>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Pedido</th>
+                        <th>Mesa</th>
+                        <th>Productos</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+                        <th>Acción</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="pedidosBody">
+                    <tr>
+                        <td colspan="7">Cargando pedidos...</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="mensajeLista" class="mensaje-mesero"></p>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/meseros.js"></script>
+
+</body>
+</html>

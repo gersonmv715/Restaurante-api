@@ -1,0 +1,263 @@
+
+.meseros-resumen {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.resumen-card {
+    background: var(--panel, #17251a);
+    border: 1px solid rgba(216, 168, 62, 0.2);
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.resumen-card span {
+    color: #c4c9c2;
+    font-size: 13px;
+}
+
+.resumen-card strong {
+    color: var(--gold-light, #f0c96d);
+    font-size: 29px;
+}
+
+.panel-meseros {
+    background: var(--panel, #17251a);
+    border: 1px solid rgba(216, 168, 62, 0.16);
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.panel-heading h2 {
+    color: #f4f0e5;
+    font-size: 20px;
+    margin: 0 0 7px;
+}
+
+.panel-heading p {
+    color: #aeb9ae;
+    font-size: 13px;
+    margin: 0;
+}
+
+.form-pedido {
+    display: grid;
+    grid-template-columns: 1.2fr 1.5fr 0.6fr auto;
+    align-items: end;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.campo-mesero {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.campo-mesero label {
+    color: #e8e7dc;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campo-mesero select,
+.campo-mesero input,
+.filtros-meseros input,
+.filtros-meseros select {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #3a503e;
+    border-radius: 7px;
+    outline: none;
+    background: #101710;
+    color: #f4f0e5;
+    font-size: 13px;
+}
+
+.campo-mesero select:focus,
+.campo-mesero input:focus,
+.filtros-meseros input:focus,
+.filtros-meseros select:focus {
+    border-color: var(--gold, #d8a83e);
+}
+
+.btn-agregar,
+.btn-crear,
+.btn-actualizar,
+.btn-cerrar {
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn-agregar {
+    height: 43px;
+    padding: 0 20px;
+    background: var(--green, #087b43);
+    color: white;
+}
+
+.btn-agregar:hover,
+.btn-crear:hover {
+    background: var(--green-light, #10a65c);
+}
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-contenedor table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.tabla-contenedor th {
+    background: #101710;
+    color: var(--gold-light, #f0c96d);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    padding: 15px 12px;
+    white-space: nowrap;
+}
+
+.tabla-contenedor td {
+    color: #e4e9e2;
+    font-size: 13px;
+    padding: 14px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.tabla-contenedor tbody tr:hover {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.pedido-total {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 18px;
+    margin-top: 22px;
+    color: #e8e7dc;
+}
+
+.pedido-total strong {
+    color: var(--gold-light, #f0c96d);
+    font-size: 22px;
+}
+
+.acciones-pedido {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.btn-crear {
+    padding: 13px 25px;
+    background: var(--green, #087b43);
+    color: white;
+}
+
+.btn-actualizar {
+    padding: 11px 17px;
+    background: #263c2b;
+    border: 1px solid #456349;
+    color: #e8e7dc;
+}
+
+.btn-actualizar:hover {
+    background: #34513a;
+}
+
+.btn-cerrar {
+    padding: 9px 13px;
+    background: #542d25;
+    color: #fff;
+    font-size: 12px;
+}
+
+.btn-cerrar:hover {
+    background: #753b30;
+}
+
+.filtros-meseros {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.mensaje-mesero {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #f0c96d;
+}
+
+@media (max-width: 1000px) {
+    .meseros-resumen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-pedido {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .meseros-resumen {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .resumen-card {
+        padding: 15px;
+    }
+
+    .resumen-card strong {
+        font-size: 23px;
+    }
+
+    .panel-meseros {
+        padding: 16px;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-pedido,
+    .filtros-meseros {
+        grid-template-columns: 1fr;
+    }
+
+    .pedido-total {
+        justify-content: space-between;
+    }
+
+    .acciones-pedido,
+    .btn-crear {
+        width: 100%;
+    }
+}

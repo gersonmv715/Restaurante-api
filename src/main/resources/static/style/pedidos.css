@@ -1,0 +1,502 @@
+
+/* =========================================
+   DONDE ALFREDO - ESTILOS DE PEDIDOS
+========================================= */
+
+.pedidos-container {
+    padding: 25px;
+    width: 100%;
+}
+
+/* =========================================
+   RESUMEN DE PEDIDOS
+========================================= */
+
+.pedido-resumen {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.resumen-card {
+    background: #ffffff;
+    border: 1px solid #e8e1d5;
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resumen-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.resumen-card span {
+    color: #77786f;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.resumen-card strong {
+    color: #17201c;
+    font-size: 29px;
+    font-weight: 700;
+}
+
+/* =========================================
+   PANELES
+========================================= */
+
+.panel-pedido {
+    background: #ffffff;
+    border: 1px solid #e8e1d5;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.panel-titulo {
+    margin-bottom: 24px;
+}
+
+.panel-titulo h2 {
+    color: #17201c;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.panel-titulo p {
+    color: #898980;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* =========================================
+   FORMULARIO
+========================================= */
+
+.form-pedido {
+    display: grid;
+    grid-template-columns: 1.2fr 1.5fr 0.6fr auto;
+    gap: 15px;
+    align-items: end;
+    margin-bottom: 25px;
+}
+
+.campo-pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.campo-pedido label {
+    color: #38433d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campo-pedido input,
+.campo-pedido select {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #ddd8cc;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #333;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo-pedido input:focus,
+.campo-pedido select:focus {
+    border-color: #0fdab5;
+    box-shadow: 0 0 0 3px rgba(15, 218, 181, 0.10);
+}
+
+/* =========================================
+   BOTONES GENERALES
+========================================= */
+
+.btn-agregar,
+.btn-crear-pedido,
+#btnActualizarPedidos {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 18px;
+    min-height: 43px;
+    background: #17201c;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-agregar:hover,
+.btn-crear-pedido:hover,
+#btnActualizarPedidos:hover {
+    background: #0c604b;
+    transform: translateY(-1px);
+}
+
+.btn-crear-pedido {
+    background: #0c604b;
+    padding: 14px 25px;
+}
+
+.btn-agregar:disabled,
+.btn-crear-pedido:disabled,
+#btnActualizarPedidos:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================
+   TABLAS
+========================================= */
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+.tabla-carrito,
+.tabla-pedidos {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.tabla-carrito thead,
+.tabla-pedidos thead {
+    background: #17201c;
+}
+
+.tabla-carrito th,
+.tabla-pedidos th {
+    background: #17201c;
+    color: #f5e9ce;
+    padding: 15px 13px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tabla-carrito td,
+.tabla-pedidos td {
+    padding: 14px 13px;
+    border-bottom: 1px solid #eeeae1;
+    color: #444940;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.tabla-carrito tbody tr:hover,
+.tabla-pedidos tbody tr:hover {
+    background: #faf9f5;
+}
+
+.tabla-carrito tbody tr:last-child td,
+.tabla-pedidos tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================================
+   TOTAL DEL PEDIDO
+========================================= */
+
+.pedido-total {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    margin: 23px 0;
+    color: #17201c;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pedido-total strong {
+    color: #0c604b;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* =========================================
+   BOTÓN QUITAR PRODUCTO
+========================================= */
+
+.btn-eliminar {
+    background: #a83232;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 14px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.btn-eliminar:hover {
+    background: #812323;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(168, 50, 50, 0.20);
+}
+
+.btn-eliminar:active {
+    transform: scale(0.97);
+}
+
+/* =========================================
+   FILTROS
+========================================= */
+
+.filtros-pedidos {
+    display: grid;
+    grid-template-columns: 1fr 220px auto;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.filtros-pedidos input,
+.filtros-pedidos select {
+    width: 100%;
+    min-height: 43px;
+    padding: 0 12px;
+    border: 1px solid #ddd8cc;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #333;
+    font-size: 13px;
+    outline: none;
+}
+
+.filtros-pedidos input:focus,
+.filtros-pedidos select:focus {
+    border-color: #0fdab5;
+    box-shadow: 0 0 0 3px rgba(15, 218, 181, 0.10);
+}
+
+/* =========================================
+   ESTADOS DE PEDIDOS
+========================================= */
+
+.estado-pedido {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.estado-PENDIENTE {
+    background: #fff0c7;
+    color: #926400;
+}
+
+.estado-EN_PREPARACION {
+    background: #dcecff;
+    color: #205a91;
+}
+
+.estado-LISTO {
+    background: #d9f5e5;
+    color: #187443;
+}
+
+.estado-PAGADO {
+    background: #e4e4e4;
+    color: #555555;
+}
+
+.estado-CANCELADO {
+    background: #ffe0e0;
+    color: #a83232;
+}
+
+/* =========================================
+   ACCIONES DE PEDIDOS
+========================================= */
+
+.btn-accion {
+    background: #0c604b;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 14px;
+    margin: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.btn-accion:hover {
+    background: #084735;
+    transform: translateY(-2px);
+}
+
+.btn-accion:active {
+    transform: scale(0.97);
+}
+
+.btn-accion:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================
+   BOTÓN PAGAR
+========================================= */
+
+.btn-pagar {
+    background: #0c604b;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 16px;
+    margin: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(12, 96, 75, 0.15);
+}
+
+.btn-pagar:hover {
+    background: #094735;
+    box-shadow: 0 4px 10px rgba(12, 96, 75, 0.25);
+    transform: translateY(-2px);
+}
+
+.btn-pagar:active {
+    transform: scale(0.97);
+}
+
+/* =========================================
+   MENSAJES
+========================================= */
+
+.mensaje-pedido {
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 18px;
+}
+
+/* =========================================
+   RESPONSIVE - TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .pedido-resumen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-pedido {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE - CELULARES
+========================================= */
+
+@media (max-width: 650px) {
+
+    .pedidos-container {
+        padding: 12px;
+    }
+
+    .pedido-resumen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .resumen-card {
+        padding: 15px;
+    }
+
+    .resumen-card strong {
+        font-size: 23px;
+    }
+
+    .panel-pedido {
+        padding: 15px;
+    }
+
+    .form-pedido {
+        grid-template-columns: 1fr;
+    }
+
+    .filtros-pedidos {
+        grid-template-columns: 1fr;
+    }
+
+    .pedido-total {
+        justify-content: space-between;
+    }
+
+    .tabla-carrito,
+    .tabla-pedidos {
+        min-width: 700px;
+    }
+
+    .btn-accion,
+    .btn-pagar,
+    .btn-eliminar {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+}
+
+/* =====================================
+   BOTÓN CERRAR SESIÓN - PEDIDOS
+===================================== */
+
+.topbar .user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#btnCerrarSesion {
+    padding: 10px 18px;
+    background: #a83232;
+    color: #ffffff;
+    border: 1px solid #a83232;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#btnCerrarSesion:hover {
+    background: #842626;
+    border-color: #842626;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#btnCerrarSesion:active {
+    transform: translateY(0);
+}

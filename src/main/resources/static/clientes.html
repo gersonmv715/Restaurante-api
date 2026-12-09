@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes | Donde Alfredo</title>
+
+    <link rel="stylesheet" href="style/styles.css">
+    <link rel="stylesheet" href="style/clientes.css">
+    <link rel="stylesheet" href="style/botones.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">♨</div>
+            <h2>Donde Alfredo</h2>
+            <span>RESTAURANTE</span>
+            <div class="brand-line"></div>
+        </div>
+
+        <nav class="menu">
+            <p class="menu-title">MENÚ PRINCIPAL</p>
+
+            <a href="index.html" class="menu-link">
+                <span>⌂</span> Inicio
+            </a>
+
+            <a href="productos.html" class="menu-link">
+                <span>▤</span> Productos
+            </a>
+
+            <a href="pedidos.html" class="menu-link">
+                <span>▣</span> Pedidos
+            </a>
+
+            <a href="mesas.html" class="menu-link">
+                <span>▦</span> Mesas
+            </a>
+
+            <a href="usuarios.html" class="menu-link">
+                <span>♙</span> Usuarios
+            </a>
+
+            <a href="clientes.html" class="menu-link active">
+                <span>♧</span> Clientes
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="btnCerrarSesion" class="btn-cerrar-sesion">
+                Cerrar sesión
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Gestión de clientes</h1>
+                <p>Administración de clientes del restaurante</p>
+            </div>
+
+            <div class="usuario-info">
+                <span id="nombreUsuario">Usuario</span>
+                <small id="rolUsuario">ROL</small>
+            </div>
+        </header>
+
+        <section class="clientes-contenido">
+
+            <div class="clientes-resumen">
+
+                <div class="resumen-card">
+                    <span>Total de clientes</span>
+                    <strong id="totalClientes">0</strong>
+                </div>
+
+                <div class="resumen-card">
+                    <span>Clientes registrados</span>
+                    <strong id="clientesRegistrados">0</strong>
+                </div>
+
+            </div>
+
+            <section class="panel-clientes">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Directorio de clientes</h2>
+                        <p>Consulta y administra la información de tus clientes.</p>
+                    </div>
+
+                    <button id="btnNuevoCliente" class="btn-principal">
+                        + Nuevo cliente
+                    </button>
+                </div>
+
+                <div class="clientes-herramientas">
+
+                    <div class="busqueda-clientes">
+                        <input
+                                type="text"
+                                id="buscarCliente"
+                                placeholder="Buscar por nombre o documento..."
+                        >
+
+                        <button id="btnBuscarCliente">Buscar</button>
+                        <button id="btnLimpiarBusqueda" class="btn-secundario">
+                            Limpiar
+                        </button>
+                    </div>
+
+                    <button id="btnActualizarClientes" class="btn-secundario">
+                        ↻ Actualizar
+                    </button>
+
+                </div>
+
+                <div id="mensajeClientes" class="mensaje-clientes"></div>
+
+                <div class="tabla-contenedor">
+
+                    <table class="tabla-clientes">
+
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Documento</th>
+                            <th>Nombre</th>
+                            <th>Correo</th>
+                            <th>Teléfono</th>
+                            <th>Ciudad</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="tablaClientes">
+                        <tr>
+                            <td colspan="7">Cargando clientes...</td>
+                        </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- MODAL CLIENTE -->
+<div id="modalCliente" class="modal-clientes">
+
+    <div class="modal-contenido">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="tituloModalCliente">Nuevo cliente</h2>
+                <p>Completa los datos del cliente.</p>
+            </div>
+
+            <button id="btnCerrarModal" class="btn-cerrar-modal">×</button>
+        </div>
+
+        <form id="formCliente">
+
+            <input type="hidden" id="clienteId">
+
+            <div class="form-grid">
+
+                <div class="campo">
+                    <label for="tipoDocumento">Tipo de documento *</label>
+                    <select id="tipoDocumento" required>
+                        <option value="">Seleccionar</option>
+                        <option value="CC">Cédula de ciudadanía</option>
+                        <option value="CE">Cédula de extranjería</option>
+                        <option value="NIT">NIT</option>
+                        <option value="TI">Tarjeta de identidad</option>
+                        <option value="PASAPORTE">Pasaporte</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="numeroDocumento">Número de documento *</label>
+                    <input
+                            type="text"
+                            id="numeroDocumento"
+                            maxlength="20"
+                            required
+                            placeholder="Número de documento"
+                    >
+                </div>
+
+                <div class="campo campo-completo">
+                    <label for="nombreCliente">Nombre completo / Razón social *</label>
+                    <input
+                            type="text"
+                            id="nombreCliente"
+                            maxlength="150"
+                            required
+                            placeholder="Nombre del cliente"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="correoCliente">Correo electrónico</label>
+                    <input
+                            type="email"
+                            id="correoCliente"
+                            maxlength="120"
+                            placeholder="correo@ejemplo.com"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="telefonoCliente">Teléfono</label>
+                    <input
+                            type="tel"
+                            id="telefonoCliente"
+                            maxlength="20"
+                            placeholder="Número de contacto"
+                    >
+                </div>
+
+                <div class="campo campo-completo">
+                    <label for="direccionCliente">Dirección</label>
+                    <input
+                            type="text"
+                            id="direccionCliente"
+                            maxlength="200"
+                            placeholder="Dirección del cliente"
+                    >
+                </div>
+
+                <div class="campo campo-completo">
+                    <label for="ciudadCliente">Ciudad</label>
+                    <input
+                            type="text"
+                            id="ciudadCliente"
+                            maxlength="80"
+                            placeholder="Ciudad"
+                    >
+                </div>
+
+            </div>
+
+            <div class="modal-acciones">
+                <button type="button" id="btnCancelarCliente" class="btn-secundario">
+                    Cancelar
+                </button>
+
+                <button type="submit" id="btnGuardarCliente" class="btn-principal">
+                    Guardar cliente
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/clientes.js"></script>
+
+</body>
+</html>

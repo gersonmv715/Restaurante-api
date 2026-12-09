@@ -1,0 +1,404 @@
+
+/* =========================================
+   FACTURACIÓN - DONDE ALFREDO
+========================================= */
+
+.facturacion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.facturacion-header h2 {
+    color: #17201c;
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.facturacion-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+.btn-actualizar {
+    background: #0fdab5;
+    color: #17201c;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-actualizar:hover {
+    background: #0bc5a4;
+    transform: translateY(-2px);
+}
+
+/* RESUMEN */
+
+.facturacion-resumen {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.facturacion-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #fff;
+    padding: 22px;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.facturacion-card > span {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e5faf5;
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+.facturacion-card p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.facturacion-card h2 {
+    color: #17201c;
+    font-size: 23px;
+}
+
+/* CONTENIDO */
+
+.facturacion-contenido {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.historial-panel,
+.vista-comprobante-panel {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.busqueda-facturacion {
+    margin: 20px 0;
+}
+
+.busqueda-facturacion input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+}
+
+.busqueda-facturacion input:focus {
+    border-color: #0fdab5;
+    box-shadow: 0 0 0 3px rgba(15, 218, 181, 0.12);
+}
+
+/* TABLA */
+
+.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-facturacion {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.tabla-facturacion th {
+    background: #f4f7f6;
+    color: #53605b;
+    font-size: 12px;
+    text-align: left;
+    padding: 14px 10px;
+    white-space: nowrap;
+}
+
+.tabla-facturacion td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #eee;
+    color: #343d39;
+    font-size: 13px;
+}
+
+.tabla-facturacion tbody tr:hover {
+    background: #f7fcfa;
+}
+
+.btn-ver-comprobante {
+    background: #17201c;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn-ver-comprobante:hover {
+    background: #0fdab5;
+    color: #17201c;
+}
+
+.mensaje-facturacion {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+/* VISTA DEL COMPROBANTE */
+
+.vista-comprobante {
+    background: #f5f7f6;
+    padding: 18px;
+    border-radius: 10px;
+    min-height: 300px;
+}
+
+.comprobante-vacio {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #777;
+}
+
+.comprobante-vacio span {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.comprobante-vacio h3 {
+    color: #343d39;
+    margin-bottom: 8px;
+}
+
+.comprobante-vacio p {
+    font-size: 13px;
+}
+
+/* ACCIONES */
+
+.acciones-comprobante {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.btn-imprimir {
+    flex: 1;
+    background: #0fdab5;
+    color: #17201c;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-imprimir:hover:not(:disabled) {
+    background: #0bc5a4;
+}
+
+.btn-imprimir:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-carta {
+    background: #17201c;
+    color: white;
+}
+
+.btn-carta:hover:not(:disabled) {
+    background: #303e37;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .facturacion-contenido {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .facturacion-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .facturacion-resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .acciones-comprobante {
+        flex-direction: column;
+    }
+
+    .facturacion-card {
+        padding: 17px;
+    }
+}
+
+/* =========================================
+   DOCUMENTO DEL COMPROBANTE
+========================================= */
+
+.comprobante-documento {
+    background: #ffffff;
+    color: #17201c;
+    padding: 22px;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    width: 100%;
+}
+
+.comprobante-encabezado {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.comprobante-encabezado h2 {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.comprobante-encabezado p {
+    color: #68736d;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 4px 0;
+}
+
+.comprobante-encabezado h3 {
+    font-size: 15px;
+    margin: 20px 0 10px;
+}
+
+.comprobante-encabezado strong {
+    display: inline-block;
+    background: #e5faf5;
+    color: #087f68;
+    padding: 7px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.comprobante-separador {
+    border-top: 1px dashed #c5cec9;
+    margin: 16px 0;
+}
+
+.comprobante-datos {
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.comprobante-datos p {
+    margin: 5px 0;
+}
+
+.comprobante-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    table-layout: fixed;
+}
+
+.comprobante-tabla th {
+    background: #f1f6f4;
+    padding: 10px 5px;
+    text-align: right;
+    color: #35423c;
+}
+
+.comprobante-tabla td {
+    padding: 10px 5px;
+    border-bottom: 1px solid #edf0ee;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.comprobante-tabla th:first-child,
+.comprobante-tabla td:first-child {
+    text-align: left;
+}
+
+.comprobante-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 17px;
+    gap: 10px;
+    padding: 12px 0;
+    color: #087f68;
+}
+
+.comprobante-pie {
+    text-align: center;
+    margin-top: 25px;
+    color: #59665f;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.comprobante-pie small {
+    display: block;
+    margin-top: 15px;
+    font-size: 10px;
+    color: #89928d;
+    line-height: 1.5;
+}
+
+/* RESPONSIVE DEL COMPROBANTE */
+
+@media (max-width: 600px) {
+
+    .vista-comprobante {
+        padding: 8px;
+    }
+
+    .comprobante-documento {
+        padding: 12px;
+    }
+
+    .comprobante-tabla {
+        font-size: 9px;
+    }
+
+    .comprobante-tabla th,
+    .comprobante-tabla td {
+        padding: 7px 3px;
+    }
+
+    .comprobante-total {
+        font-size: 15px;
+    }
+}

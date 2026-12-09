@@ -1,0 +1,267 @@
+
+/* =========================================
+   DONDE ALFREDO - MÓDULO DE VENTAS
+========================================= */
+
+.ventas-container {
+    padding: 25px;
+}
+
+.ventas-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.ventas-titulo h2 {
+    color: #17201c;
+    margin-bottom: 7px;
+}
+
+.ventas-titulo p,
+.historial-encabezado p {
+    color: #777;
+    font-size: 14px;
+}
+
+.btn-actualizar {
+    background: #17201c;
+    color: #fff;
+    border: 1px solid #0fdab5;
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-actualizar:hover {
+    background: #254a3b;
+}
+
+.ventas-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.85fr) minmax(400px, 1.5fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.panel-venta,
+.panel-historial {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    min-width: 0;
+}
+
+.panel-venta h3,
+.panel-historial h3 {
+    color: #17201c;
+    margin: 0 0 18px;
+    font-size: 18px;
+}
+
+.panel-venta label {
+    display: block;
+    margin: 14px 0 7px;
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.panel-venta select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background: #fff;
+    color: #333;
+    outline: none;
+}
+
+.panel-venta select:focus {
+    border-color: #0fdab5;
+    box-shadow: 0 0 0 2px rgba(15, 218, 181, 0.12);
+}
+
+.resumen-pedido {
+    background: #f6f8f5;
+    border-left: 4px solid #0c604b;
+    border-radius: 7px;
+    padding: 15px;
+    margin-top: 16px;
+    min-height: 65px;
+    color: #555;
+}
+
+.resumen-pedido p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.resumen-pedido strong {
+    color: #17201c;
+}
+
+.separador {
+    height: 1px;
+    background: #eee;
+    margin: 24px 0;
+}
+
+.campo-oculto {
+    display: none;
+}
+
+.campo-oculto.visible {
+    display: block;
+}
+
+.total-venta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #17201c;
+    color: #fff;
+    padding: 20px;
+    border-radius: 9px;
+    margin-top: 25px;
+}
+
+.total-venta span {
+    font-size: 15px;
+}
+
+.total-venta strong {
+    color: #0fdab5;
+    font-size: 24px;
+}
+
+.btn-registrar {
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px;
+    background: #0c604b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-registrar:hover {
+    background: #094b3b;
+}
+
+.btn-registrar:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+.mensaje-venta {
+    margin-top: 14px;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+.historial-encabezado {
+    margin-bottom: 20px;
+}
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-ventas {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.tabla-ventas th {
+    background: #17201c;
+    color: #fff;
+    padding: 13px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.tabla-ventas td {
+    padding: 13px;
+    border-bottom: 1px solid #eee;
+    color: #444;
+    font-size: 13px;
+}
+
+.tabla-ventas tbody tr:hover {
+    background: #f7faf8;
+}
+
+.resumen-historial {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+    padding: 18px;
+    background: #f6f8f5;
+    border-radius: 8px;
+}
+
+.resumen-historial div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.resumen-historial span {
+    color: #777;
+    font-size: 13px;
+}
+
+.resumen-historial strong {
+    color: #0c604b;
+    font-size: 19px;
+}
+
+.footer {
+    margin-top: 35px;
+}
+
+@media (max-width: 1100px) {
+    .ventas-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .ventas-container {
+        padding: 12px;
+    }
+
+    .ventas-titulo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .btn-actualizar {
+        width: 100%;
+    }
+
+    .panel-venta,
+    .panel-historial {
+        padding: 16px;
+    }
+
+    .resumen-historial {
+        flex-direction: column;
+    }
+
+    .total-venta strong {
+        font-size: 20px;
+    }
+}

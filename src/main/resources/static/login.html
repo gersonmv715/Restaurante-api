@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | Donde Alfredo</title>
+    <link rel="stylesheet" href="style/styles.css">
+
+</head>
+<body>
+
+<main class="login-container">
+
+    <section class="login-card">
+
+        <div class="login-header">
+            <h1>DONDE ALFREDO</h1>
+            <p>Restaurante</p>
+            <h2>Bienvenido</h2>
+            <span>Ingresa tus datos para continuar</span>
+        </div>
+
+        <form id="formLogin">
+
+            <div class="campo-formulario">
+                <label for="correoLogin">Correo electrónico</label>
+                <input
+                        type="email"
+                        id="correoLogin"
+                        placeholder="ejemplo@correo.com"
+                        required>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="passwordLogin">Contraseña</label>
+                <input
+                        type="password"
+                        id="passwordLogin"
+                        placeholder="Ingresa tu contraseña"
+                        required>
+            </div>
+
+            <p id="mensajeLogin"></p>
+
+            <button type="submit" id="btnLogin">
+                Iniciar sesión
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<script src="js/login.js"></script>
+
+</body>
+</html>

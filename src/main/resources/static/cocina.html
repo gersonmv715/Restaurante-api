@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panel de Cocina | Donde Alfredo</title>
+
+    <link rel="stylesheet" href="style/styles.css">
+    <link rel="stylesheet" href="style/cocina.css">
+    <link rel="stylesheet" href="style/botones.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">♨</div>
+            <h2>Donde Alfredo</h2>
+            <span>RESTAURANTE</span>
+            <div class="brand-line"></div>
+        </div>
+
+        <nav class="menu">
+            <p class="menu-title">PANEL DE COCINA</p>
+
+            <a href="cocina.html" class="menu-link active">
+                <span>♨</span>
+                <span>Pedidos de cocina</span>
+            </a>
+
+            <a href="pedidos.html" class="menu-link">
+                <span>☷</span>
+                <span>Gestión de pedidos</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-indicator"></span>
+            Sistema conectado
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Panel de Cocina</h1>
+                <p>Control de preparación y entrega de pedidos</p>
+            </div>
+
+            <div class="user-info">
+                <div>
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <span id="rolUsuario">COCINA</span>
+                </div>
+
+                <button id="btnCerrarSesion" class="btn-cerrar-cocina">
+                    Cerrar sesión
+                </button>
+            </div>
+        </header>
+
+        <!-- RESUMEN -->
+        <section class="cocina-resumen">
+
+            <article class="cocina-resumen-card">
+                <span>Pedidos pendientes</span>
+                <strong id="totalPendientes">0</strong>
+            </article>
+
+            <article class="cocina-resumen-card">
+                <span>En preparación</span>
+                <strong id="totalPreparacion">0</strong>
+            </article>
+
+            <article class="cocina-resumen-card">
+                <span>Pedidos listos</span>
+                <strong id="totalListos">0</strong>
+            </article>
+
+            <article class="cocina-resumen-card">
+                <span>Total de pedidos</span>
+                <strong id="totalPedidos">0</strong>
+            </article>
+
+        </section>
+
+        <!-- PEDIDOS PENDIENTES -->
+        <section class="cocina-panel">
+
+            <div class="cocina-panel-heading">
+                <div>
+                    <h2>Pedidos pendientes</h2>
+                    <p>Pedidos que esperan iniciar su preparación.</p>
+                </div>
+
+                <button id="btnActualizarCocina" class="btn-actualizar-cocina">
+                    ↻ Actualizar
+                </button>
+            </div>
+
+            <div id="contenedorPendientes" class="pedidos-cocina-grid">
+
+                <p class="mensaje-cocina">
+                    Cargando pedidos pendientes...
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- PEDIDOS EN PREPARACIÓN -->
+        <section class="cocina-panel">
+
+            <div class="cocina-panel-heading">
+                <div>
+                    <h2>En preparación</h2>
+                    <p>Pedidos que se están preparando actualmente.</p>
+                </div>
+            </div>
+
+            <div id="contenedorPreparacion" class="pedidos-cocina-grid">
+
+                <p class="mensaje-cocina">
+                    Cargando pedidos...
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- PEDIDOS LISTOS -->
+        <section class="cocina-panel">
+
+            <div class="cocina-panel-heading">
+                <div>
+                    <h2>Pedidos listos</h2>
+                    <p>Pedidos terminados y listos para entregar al mesero.</p>
+                </div>
+            </div>
+
+            <div id="contenedorListos" class="pedidos-cocina-grid">
+
+                <p class="mensaje-cocina">
+                    Cargando pedidos...
+                </p>
+
+            </div>
+
+        </section>
+
+        <p id="mensajeCocina" class="mensaje-cocina"></p>
+
+    </main>
+
+</div>
+
+<!-- CLIENTE STOMP PARA WEBSOCKET -->
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+
+<!-- JAVASCRIPT DE COCINA -->
+<script src="js/cocina.js"></script>
+
+</body>
+</html>

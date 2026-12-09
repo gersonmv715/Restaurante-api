@@ -50,6 +50,7 @@ public class Resolucion {
     @Column(name = "clave_tecnica")
     private String claveTecnica;
 
+    @Column(name = "activa")
     private Boolean activa;
 
     public Resolucion() {}

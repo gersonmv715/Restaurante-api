@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donde Alfredo | Ventas</title>
+
+    <link rel="stylesheet" href="style/styles.css">
+    <link rel="stylesheet" href="style/ventas.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">♨</div>
+            <h2>Donde Alfredo</h2>
+            <span>RESTAURANTE</span>
+            <div class="brand-line"></div>
+        </div>
+
+        <nav class="menu">
+
+            <p class="menu-title">MENÚ PRINCIPAL</p>
+
+            <a href="index.html" class="menu-link">
+                <span>⌂</span> Inicio
+            </a>
+
+            <a href="ventas.html" class="menu-link active">
+                <span>▤</span> Ventas
+            </a>
+
+            <a href="pedidos.html" class="menu-link">
+                <span>▣</span> Pedidos
+            </a>
+
+            <a href="mesas.html" class="menu-link">
+                <span>♧</span> Mesas
+            </a>
+
+            <p class="menu-title">ADMINISTRACIÓN</p>
+
+            <a href="productos.html" class="menu-link">
+                <span>◈</span> Productos
+            </a>
+
+            <a href="clientes.html" class="menu-link">
+                <span>♙</span> Clientes
+            </a>
+
+            <a href="#" class="menu-link">
+                <span>▤</span> Facturación
+            </a>
+
+            <a href="#" class="menu-link">
+                <span>▥</span> Reportes
+            </a>
+
+            <p class="menu-title">CONFIGURACIÓN</p>
+
+            <a href="usuarios.html" class="menu-link">
+                <span>⚙</span> Usuarios
+            </a>
+
+            <a href="#" class="menu-link">
+                <span>⚙</span> Configuración
+            </a>
+
+        </nav>
+
+        <button class="menu-link btn-cerrar-sesion" id="btnCerrarSesion">
+            <span>↪</span> Cerrar sesión
+        </button>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Gestión de ventas</h1>
+                <p>Registro de pagos e historial de ventas</p>
+            </div>
+
+            <div class="admin-info">
+                <div class="admin-avatar">A</div>
+
+                <div>
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <span id="rolUsuario">Rol</span>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="ventas-container">
+
+            <div class="ventas-titulo">
+                <div>
+                    <h2>Registrar venta</h2>
+                    <p>Selecciona un pedido listo para realizar el cobro.</p>
+                </div>
+
+                <button id="btnActualizar" class="btn-actualizar">
+                    ↻ Actualizar información
+                </button>
+            </div>
+
+            <div class="ventas-grid">
+
+                <section class="panel-venta">
+
+                    <h3>Información del pedido</h3>
+
+                    <label for="pedidoSelect">Pedido disponible</label>
+
+                    <select id="pedidoSelect">
+                        <option value="">Cargando pedidos...</option>
+                    </select>
+
+                    <div id="resumenPedido" class="resumen-pedido">
+                        <p>Selecciona un pedido para consultar su información.</p>
+                    </div>
+
+                    <div class="separador"></div>
+
+                    <h3>Información del cliente</h3>
+
+                    <label for="tipoCliente">Tipo de cliente</label>
+
+                    <select id="tipoCliente">
+                        <option value="CONSUMIDOR_FINAL">Consumidor final</option>
+                        <option value="REGISTRADO">Cliente registrado</option>
+                    </select>
+
+                    <div id="contenedorCliente" class="campo-oculto">
+
+                        <label for="clienteSelect">Seleccionar cliente</label>
+
+                        <select id="clienteSelect">
+                            <option value="">Selecciona un cliente</option>
+                        </select>
+
+                    </div>
+
+                    <div class="separador"></div>
+
+                    <h3>Forma de pago</h3>
+
+                    <label for="metodoPago">Método de pago</label>
+
+                    <select id="metodoPago">
+                        <option value="">Seleccionar método</option>
+                        <option value="EFECTIVO">Efectivo</option>
+                        <option value="TARJETA">Tarjeta</option>
+                        <option value="TRANSFERENCIA">Transferencia</option>
+                    </select>
+
+                    <div class="total-venta">
+                        <span>Total a cobrar</span>
+                        <strong id="totalCobrar">$0</strong>
+                    </div>
+
+                    <button id="btnRegistrarVenta" class="btn-registrar">
+                        Registrar pago
+                    </button>
+
+                    <p id="mensajeVenta" class="mensaje-venta"></p>
+
+                </section>
+
+                <section class="panel-historial">
+
+                    <div class="historial-encabezado">
+                        <div>
+                            <h3>Historial de ventas</h3>
+                            <p>Últimas ventas registradas</p>
+                        </div>
+                    </div>
+
+                    <div class="tabla-contenedor">
+
+                        <table class="tabla-ventas">
+
+                            <thead>
+                            <tr>
+                                <th>Venta</th>
+                                <th>Pedido</th>
+                                <th>Cliente</th>
+                                <th>Pago</th>
+                                <th>Total</th>
+                                <th>Fecha</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="ventasBody">
+                            <tr>
+                                <td colspan="6">Cargando ventas...</td>
+                            </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="resumen-historial">
+                        <div>
+                            <span>Ventas registradas</span>
+                            <strong id="cantidadVentas">0</strong>
+                        </div>
+
+                        <div>
+                            <span>Total acumulado</span>
+                            <strong id="totalAcumulado">$0</strong>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="footer">
+                <p>© 2026 Donde Alfredo - Restaurante</p>
+                <span>Tradición que se disfruta</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/ventas.js"></script>
+
+</body>
+</html>

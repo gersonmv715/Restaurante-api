@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donde Alfredo | Reportes</title>
+
+    <link rel="stylesheet" href="style/styles.css">
+    <link rel="stylesheet" href="style/reportes.css">
+    <link rel="stylesheet" href="style/botones.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">♨</div>
+            <h2>Donde Alfredo</h2>
+            <span>RESTAURANTE</span>
+            <div class="brand-line"></div>
+        </div>
+
+        <nav class="menu">
+
+            <p class="menu-title">MENÚ PRINCIPAL</p>
+
+            <a href="index.html" class="menu-link">
+                <span>⌂</span> Inicio
+            </a>
+
+            <a href="ventas.html" class="menu-link">
+                <span>▤</span> Ventas
+            </a>
+
+            <a href="pedidos.html" class="menu-link">
+                <span>▣</span> Pedidos
+            </a>
+
+            <a href="mesas.html" class="menu-link">
+                <span>♧</span> Mesas
+            </a>
+
+            <p class="menu-title">ADMINISTRACIÓN</p>
+
+            <a href="productos.html" class="menu-link">
+                <span>◈</span> Productos
+            </a>
+
+            <a href="clientes.html" class="menu-link">
+                <span>♙</span> Clientes
+            </a>
+
+            <a href="facturacion.html" class="menu-link">
+                <span>▤</span> Facturación
+            </a>
+
+            <a href="reportes.html" class="menu-link active">
+                <span>▥</span> Reportes
+            </a>
+
+            <p class="menu-title">CONFIGURACIÓN</p>
+
+            <a href="usuarios.html" class="menu-link">
+                <span>⚙</span> Usuarios
+            </a>
+
+            <a href="#" class="menu-link">
+                <span>⚙</span> Configuración
+            </a>
+
+        </nav>
+
+        <button class="menu-link btn-cerrar-sesion"
+                onclick="cerrarSesion()">
+            <span>↪</span> Cerrar sesión
+        </button>
+
+        <div class="sidebar-footer"></div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Reportes</h1>
+                <p>Estadísticas y rendimiento del restaurante</p>
+            </div>
+
+            <div class="admin-info">
+                <div class="admin-avatar">A</div>
+
+                <div>
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <span id="rolUsuario">Rol</span>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="dashboard">
+
+            <!-- FILTROS -->
+            <section class="reportes-filtros panel">
+
+                <div>
+                    <h3>Consultar período</h3>
+                    <p>Selecciona las fechas para generar el reporte.</p>
+                </div>
+
+                <div class="filtros-controles">
+
+                    <div>
+                        <label for="fechaInicio">Desde</label>
+                        <input type="date" id="fechaInicio">
+                    </div>
+
+                    <div>
+                        <label for="fechaFin">Hasta</label>
+                        <input type="date" id="fechaFin">
+                    </div>
+
+                    <button id="btnConsultar" class="btn-principal">
+                        Consultar
+                    </button>
+
+                </div>
+
+                <p id="mensajeReportes" class="mensaje-reportes"></p>
+
+            </section>
+
+            <!-- INDICADORES -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div>
+                        <p>Ingresos totales</p>
+                        <h2 id="ingresosTotales">$0</h2>
+                        <span>Ventas del período</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">🧾</div>
+                    <div>
+                        <p>Ventas realizadas</p>
+                        <h2 id="cantidadVentas">0</h2>
+                        <span>Operaciones registradas</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div>
+                        <p>Promedio por venta</p>
+                        <h2 id="promedioVenta">$0</h2>
+                        <span>Valor promedio</span>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- RESULTADOS -->
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Resultados del reporte</h3>
+                        <p>Resumen financiero según el período seleccionado.</p>
+                    </div>
+                </div>
+
+                <div class="reporte-resultado">
+
+                    <div>
+                        <span>Período consultado</span>
+                        <strong id="periodoConsultado">Sin consultar</strong>
+                    </div>
+
+                    <div>
+                        <span>Estado</span>
+                        <strong id="estadoReporte">Pendiente</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- HISTORIAL DE VENTAS -->
+            <section class="panel panel-reportes">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Historial de ventas</h3>
+                        <p>Detalle de las ventas registradas en el período seleccionado.</p>
+                    </div>
+
+                    <span id="cantidadVentasTabla">0 registros</span>
+                </div>
+
+                <div class="tabla-responsive">
+
+                    <table class="tabla-reportes">
+
+                        <thead>
+                        <tr>
+                            <th>Venta</th>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Método de pago</th>
+                            <th>Total</th>
+                            <th>Fecha</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="tablaVentas">
+                        <tr>
+                            <td colspan="6">
+                                Consulta un período para ver las ventas.
+                            </td>
+                        </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- PRODUCTOS MÁS VENDIDOS -->
+            <section class="panel panel-reportes">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Productos más vendidos</h3>
+                        <p>Ranking de productos según las unidades vendidas en el período.</p>
+                    </div>
+
+                    <span id="cantidadProductosTabla">0 productos</span>
+                </div>
+
+                <div class="tabla-responsive">
+
+                    <table class="tabla-reportes">
+
+                        <thead>
+                        <tr>
+                            <th>Posición</th>
+                            <th>Producto</th>
+                            <th>Unidades vendidas</th>
+                            <th>Ingresos generados</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="tablaProductosMasVendidos">
+                        <tr>
+                            <td colspan="4">
+                                Consulta un período para ver los productos.
+                            </td>
+                        </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <p>© 2026 Donde Alfredo - Restaurante</p>
+                <span>Tradición que se disfruta</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/reportes.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Productos | Donde Alfredo</title>
+
+    <link rel="stylesheet" href="style/styles.css">
+    <link rel="stylesheet" href="style/productos.css">
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">♨</div>
+            <h2>Donde Alfredo</h2>
+            <span>RESTAURANTE</span>
+            <div class="brand-line"></div>
+        </div>
+
+        <nav class="menu">
+
+            <p class="menu-title">MENÚ PRINCIPAL</p>
+
+            <a href="index.html" class="menu-link">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="pedidos.html" class="menu-link">
+                <span>▣</span>
+                Pedidos
+            </a>
+
+            <a href="productos.html" class="menu-link active">
+                <span>◈</span>
+                Productos
+            </a>
+
+            <a href="usuarios.html" class="menu-link" id="menuUsuarios">
+                <span>♙</span>
+                Usuarios
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>Donde Alfredo</span>
+        </div>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- ENCABEZADO -->
+        <header class="topbar">
+
+            <div>
+                <h1>Gestión de productos</h1>
+                <p>Administra el catálogo y disponibilidad del restaurante</p>
+            </div>
+
+            <div class="productos-topbar-info">
+                <span>◈</span>
+                <div>
+                    <strong>Inventario</strong>
+                    <small>Donde Alfredo</small>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="content-section">
+
+            <!-- ENCABEZADO DEL MÓDULO -->
+            <div class="section-header">
+
+                <div>
+                    <h2>Inventario del restaurante</h2>
+                    <p>Consulta, registra y administra los productos</p>
+                </div>
+
+                <button id="btnAgregarProducto" class="btn-agregar" type="button">
+                    + Agregar producto
+                </button>
+
+            </div>
+
+            <!-- RESUMEN -->
+            <div class="productos-resumen-card">
+
+                <div class="productos-resumen-icon">
+                    ◈
+                </div>
+
+                <div>
+                    <span>Productos registrados</span>
+                    <h2 id="totalProductos">Cargando productos...</h2>
+                    <p>Inventario general del restaurante</p>
+                </div>
+
+            </div>
+
+            <!-- TABLA -->
+            <section class="productos-tabla">
+
+                <div class="productos-tabla-header">
+                    <div>
+                        <h2>Catálogo de productos</h2>
+                        <p>Listado de productos registrados en el sistema</p>
+                    </div>
+                </div>
+
+                <div class="productos-tabla-scroll">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="listaProductos">
+
+                        <tr>
+                            <td colspan="7">Cargando información...</td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- MODAL PARA AGREGAR Y EDITAR PRODUCTOS -->
+<div id="modalProducto" class="modal-producto">
+
+    <div class="modal-contenido">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Nuevo producto</h2>
+                <p>Registra un producto en el inventario</p>
+            </div>
+
+            <button type="button" id="btnCerrarModal" class="btn-cerrar">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="formProducto">
+
+            <div class="campo-formulario">
+                <label for="nombreProducto">Nombre del producto</label>
+                <input
+                        type="text"
+                        id="nombreProducto"
+                        placeholder="Ej. Sudado montañero"
+                        required>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="descripcionProducto">Descripción</label>
+                <textarea
+                        id="descripcionProducto"
+                        placeholder="Descripción del producto"
+                        required></textarea>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="precioProducto">Precio (COP)</label>
+                <input
+                        type="number"
+                        id="precioProducto"
+                        min="1"
+                        step="1"
+                        placeholder="Ej. 48000"
+                        required>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="categoriaProducto">Categoría</label>
+
+                <select id="categoriaProducto" required>
+                    <option value="">Selecciona una categoría</option>
+                    <option value="plato">Plato</option>
+                    <option value="bebida">Bebida</option>
+                    <option value="postre">Postre</option>
+                    <option value="Acompañantes">Acompañantes</option>
+                </select>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="disponibleProducto">Disponibilidad</label>
+
+                <select id="disponibleProducto">
+                    <option value="true">Disponible</option>
+                    <option value="false">Agotado</option>
+                </select>
+            </div>
+
+            <div class="modal-botones">
+
+                <button
+                        type="button"
+                        id="btnCancelarProducto"
+                        class="btn-cancelar">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-guardar">
+                    Guardar producto
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/productos.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donde Alfredo | Facturación</title>
+
+    <link rel="stylesheet" href="style/styles.css">
+    <link rel="stylesheet" href="style/facturacion.css">
+    <link rel="stylesheet" href="style/botones.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">♨</div>
+            <h2>Donde Alfredo</h2>
+            <span>RESTAURANTE</span>
+            <div class="brand-line"></div>
+        </div>
+
+        <nav class="menu">
+
+            <p class="menu-title">MENÚ PRINCIPAL</p>
+
+            <a href="index.html" class="menu-link">
+                <span>⌂</span> Inicio
+            </a>
+
+            <a href="ventas.html" class="menu-link">
+                <span>▤</span> Ventas
+            </a>
+
+            <a href="pedidos.html" class="menu-link">
+                <span>▣</span> Pedidos
+            </a>
+
+            <a href="mesas.html" class="menu-link">
+                <span>♧</span> Mesas
+            </a>
+
+            <p class="menu-title">ADMINISTRACIÓN</p>
+
+            <a href="productos.html" class="menu-link">
+                <span>◈</span> Productos
+            </a>
+
+            <a href="clientes.html" class="menu-link">
+                <span>♙</span> Clientes
+            </a>
+
+            <a href="facturacion.html" class="menu-link active">
+                <span>▤</span> Facturación
+            </a>
+
+            <a href="#" class="menu-link">
+                <span>▥</span> Reportes
+            </a>
+
+            <p class="menu-title">CONFIGURACIÓN</p>
+
+            <a href="usuarios.html" class="menu-link">
+                <span>⚙</span> Usuarios
+            </a>
+
+            <a href="#" class="menu-link">
+                <span>⚙</span> Configuración
+            </a>
+
+        </nav>
+
+        <button class="menu-link btn-cerrar-sesion"
+                onclick="cerrarSesion()">
+            <span>↪</span> Cerrar sesión
+        </button>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Facturación</h1>
+                <p>Consulta y genera comprobantes de venta</p>
+            </div>
+
+            <div class="admin-info">
+                <div class="admin-avatar">A</div>
+
+                <div>
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <span id="rolUsuario">Rol</span>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="dashboard">
+
+            <section class="facturacion-header">
+
+                <div>
+                    <h2>Comprobantes de venta</h2>
+                    <p>
+                        Consulta las ventas registradas y genera sus
+                        comprobantes de impresión.
+                    </p>
+                </div>
+
+                <button id="btnActualizar" class="btn-actualizar">
+                    ↻ Actualizar historial
+                </button>
+
+            </section>
+
+            <section class="facturacion-resumen">
+
+                <article class="facturacion-card">
+                    <span>🧾</span>
+                    <div>
+                        <p>Comprobantes registrados</p>
+                        <h2 id="totalComprobantes">0</h2>
+                    </div>
+                </article>
+
+                <article class="facturacion-card">
+                    <span>💰</span>
+                    <div>
+                        <p>Total de ventas</p>
+                        <h2 id="totalFacturado">$0</h2>
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="facturacion-contenido">
+
+                <article class="panel historial-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Historial de comprobantes</h3>
+                            <p>Selecciona una venta para consultar su comprobante.</p>
+                        </div>
+                    </div>
+
+                    <div class="busqueda-facturacion">
+
+                        <input
+                                type="text"
+                                id="buscarComprobante"
+                                placeholder="Buscar por número de venta o pedido..."
+                        >
+
+                    </div>
+
+                    <div id="mensajeFacturacion" class="mensaje-facturacion">
+                        Cargando historial...
+                    </div>
+
+                    <div class="tabla-responsive">
+
+                        <table class="tabla-facturacion">
+
+                            <thead>
+                            <tr>
+                                <th>Venta</th>
+                                <th>Pedido</th>
+                                <th>Fecha</th>
+                                <th>Total</th>
+                                <th>Pago</th>
+                                <th>Acción</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="tablaComprobantes">
+                            <tr>
+                                <td colspan="6">
+                                    Cargando comprobantes...
+                                </td>
+                            </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+                <article class="panel vista-comprobante-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Vista del comprobante</h3>
+                            <p>Selecciona una venta del historial.</p>
+                        </div>
+                    </div>
+
+                    <div id="vistaComprobante" class="vista-comprobante">
+
+                        <div class="comprobante-vacio">
+                            <span>🧾</span>
+                            <h3>Sin comprobante seleccionado</h3>
+                            <p>
+                                Selecciona una venta para visualizar
+                                su comprobante.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="acciones-comprobante">
+
+                        <button id="btnImprimir80"
+                                class="btn-imprimir"
+                                disabled>
+                            Imprimir 80 mm
+                        </button>
+
+                        <button id="btnImprimirCarta"
+                                class="btn-imprimir btn-carta"
+                                disabled>
+                            Imprimir carta / PDF
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <footer class="footer">
+                <p>© 2026 Donde Alfredo - Restaurante</p>
+                <span>Tradición que se disfruta</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/facturacion.js"></script>
+
+</body>
+</html>
