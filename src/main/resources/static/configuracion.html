@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donde Alfredo | Configuración</title>
+
+    <link rel="stylesheet" href="style/styles.css">
+    <link rel="stylesheet" href="style/configuracion.css">
+    <link rel="stylesheet" href="style/botones.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Donde Alfredo</h2>
+            <p>Panel administrativo</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="index.html">Inicio</a>
+            <a href="productos.html">Productos</a>
+            <a href="mesas.html">Mesas</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="pedidos.html">Pedidos</a>
+            <a href="ventas.html">Ventas</a>
+            <a href="facturacion.html">Facturación</a>
+            <a href="reportes.html">Reportes</a>
+            <a href="configuracion.html" class="active">Configuración</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span id="nombreUsuario">Administrador</span>
+            <span id="rolUsuario">ADMIN</span>
+            <button id="btnCerrarSesion" type="button">
+                Cerrar sesión
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Configuración</h1>
+                <p>Administra la información general del restaurante.</p>
+            </div>
+        </header>
+
+        <section class="configuracion-intro">
+            <div>
+                <h2>Datos del restaurante</h2>
+                <p>
+                    Actualiza la información comercial y las preferencias
+                    generales del establecimiento.
+                </p>
+            </div>
+        </section>
+
+        <form id="formConfiguracion">
+
+            <section class="configuracion-panel">
+
+                <h3>Información general</h3>
+
+                <div class="configuracion-grid">
+
+                    <div class="campo-configuracion">
+                        <label for="nombreRestaurante">
+                            Nombre del restaurante
+                        </label>
+                        <input
+                                type="text"
+                                id="nombreRestaurante"
+                                maxlength="120"
+                                required
+                        >
+                    </div>
+
+                    <div class="campo-configuracion">
+                        <label for="identificacionTributaria">
+                            Identificación tributaria
+                        </label>
+                        <input
+                                type="text"
+                                id="identificacionTributaria"
+                                maxlength="30"
+                                placeholder="NIT"
+                        >
+                    </div>
+
+                    <div class="campo-configuracion campo-completo">
+                        <label for="direccion">Dirección</label>
+                        <input
+                                type="text"
+                                id="direccion"
+                                maxlength="200"
+                                placeholder="Dirección del restaurante"
+                        >
+                    </div>
+
+                    <div class="campo-configuracion">
+                        <label for="telefono">Teléfono</label>
+                        <input
+                                type="tel"
+                                id="telefono"
+                                maxlength="30"
+                                placeholder="Número de contacto"
+                        >
+                    </div>
+
+                    <div class="campo-configuracion">
+                        <label for="correo">Correo electrónico</label>
+                        <input
+                                type="email"
+                                id="correo"
+                                maxlength="150"
+                                placeholder="correo@ejemplo.com"
+                        >
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="configuracion-panel">
+
+                <h3>Preferencias comerciales</h3>
+
+                <div class="configuracion-grid">
+
+                    <div class="campo-configuracion">
+                        <label for="moneda">Moneda</label>
+                        <select id="moneda" required>
+                            <option value="COP">Peso colombiano (COP)</option>
+                            <option value="USD">Dólar estadounidense (USD)</option>
+                            <option value="EUR">Euro (EUR)</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-configuracion">
+                        <label for="impuesto">
+                            Impuesto (%)
+                        </label>
+                        <input
+                                type="number"
+                                id="impuesto"
+                                min="0"
+                                max="100"
+                                step="0.01"
+                                required
+                        >
+                        <small>
+                            Porcentaje de impuesto configurado para el restaurante.
+                        </small>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div id="mensajeConfiguracion"
+                 class="mensaje-configuracion"
+                 role="status"
+                 aria-live="polite">
+            </div>
+
+            <div class="acciones-configuracion">
+                <button type="button" id="btnRecargar">
+                    Restaurar datos
+                </button>
+
+                <button type="submit" id="btnGuardar">
+                    Guardar configuración
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+
+</div>
+
+<script src="js/configuracion.js"></script>
+
+</body>
+</html>

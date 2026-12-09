@@ -1,3 +1,4 @@
+
 package com.example.demo.controller;
 
 import com.example.demo.Dto.AuthResponse;
@@ -8,6 +9,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,8 +27,9 @@ public class AuthController {
         this.authService = authService;
     }
 
-    @Operation(summary = "Registrar un nuevo usuario (la contraseña se guarda encriptada)")
+    @Operation(summary = "Registrar un nuevo usuario (solo ADMIN)")
     @PostMapping("/registro")
+    @PreAuthorize("hasRole('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public AuthResponse registrar(@Valid @RequestBody RegisterRequest request) {
         return authService.registrar(request);
@@ -38,3 +41,4 @@ public class AuthController {
         return authService.login(request);
     }
 }
+

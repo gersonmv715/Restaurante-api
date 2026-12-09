@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pedidos | Donde Alfredo</title>
+
+    <link rel="stylesheet" href="style/styles.css">
+    <link rel="stylesheet" href="style/pedidos.css">
+    <link rel="stylesheet" href="style/botones.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">♨</div>
+            <h2>Donde Alfredo</h2>
+            <span>RESTAURANTE</span>
+            <div class="brand-line"></div>
+        </div>
+
+        <nav class="menu">
+
+            <p class="menu-title">MENÚ PRINCIPAL</p>
+
+            <a href="index.html" class="menu-link">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="pedidos.html" class="menu-link active">
+                <span>▣</span>
+                Pedidos
+            </a>
+
+            <a href="productos.html" class="menu-link">
+                <span>◈</span>
+                Productos
+            </a>
+
+            <a href="usuarios.html" class="menu-link" id="menuUsuarios">
+                <span>♙</span>
+                Usuarios
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>Donde Alfredo</span>
+        </div>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- ENCABEZADO -->
+        <header class="topbar">
+
+            <div>
+                <h1>Gestión de pedidos</h1>
+                <p>Administra los pedidos del restaurante</p>
+            </div>
+
+            <div class="user-info">
+                <span id="nombreUsuario">Usuario</span>
+                <span id="rolUsuario">ROL</span>
+
+                <button id="btnCerrarSesion">
+                    Cerrar sesión
+                </button>
+            </div>
+
+        </header>
+
+        <!-- CONTENIDO -->
+        <section class="pedidos-container">
+
+            <!-- RESUMEN -->
+            <div class="pedido-resumen">
+
+                <div class="resumen-card">
+                    <span>Pedidos totales</span>
+                    <strong id="totalPedidos">0</strong>
+                </div>
+
+                <div class="resumen-card">
+                    <span>Pendientes</span>
+                    <strong id="pedidosPendientes">0</strong>
+                </div>
+
+                <div class="resumen-card">
+                    <span>En preparación</span>
+                    <strong id="pedidosPreparacion">0</strong>
+                </div>
+
+                <div class="resumen-card">
+                    <span>Listos</span>
+                    <strong id="pedidosListos">0</strong>
+                </div>
+
+            </div>
+
+            <!-- CREAR PEDIDO -->
+            <section class="panel-pedido" id="panelCrearPedido">
+
+                <div class="panel-titulo">
+                    <h2>Crear nuevo pedido</h2>
+                    <p>Selecciona una mesa y agrega los productos</p>
+                </div>
+
+                <div class="form-pedido">
+
+                    <div class="campo-pedido">
+
+                        <label for="mesaSelect">
+                            Seleccionar mesa
+                        </label>
+
+                        <select id="mesaSelect">
+                            <option value="">Cargando mesas...</option>
+                        </select>
+
+                    </div>
+
+                    <div class="campo-pedido">
+
+                        <label for="productoSelect">
+                            Seleccionar producto
+                        </label>
+
+                        <select id="productoSelect">
+                            <option value="">Cargando productos...</option>
+                        </select>
+
+                    </div>
+
+                    <div class="campo-pedido">
+
+                        <label for="cantidadProducto">
+                            Cantidad
+                        </label>
+
+                        <input
+                                type="number"
+                                id="cantidadProducto"
+                                min="1"
+                                value="1"
+                        >
+
+                    </div>
+
+                    <button
+                            id="btnAgregarProducto"
+                            class="btn-agregar"
+                            type="button"
+                    >
+                        + Agregar
+                    </button>
+
+                </div>
+
+                <!-- CARRITO -->
+                <div class="tabla-contenedor">
+
+                    <table class="tabla-carrito">
+
+                        <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio</th>
+                            <th>Cantidad</th>
+                            <th>Subtotal</th>
+                            <th>Acción</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="carritoBody">
+
+                        <tr>
+                            <td colspan="5">
+                                No hay productos agregados
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- TOTAL -->
+                <div class="pedido-total">
+
+                    <span>Total del pedido:</span>
+
+                    <strong id="totalPedido">
+                        $0
+                    </strong>
+
+                </div>
+
+                <button
+                        id="btnCrearPedido"
+                        class="btn-crear-pedido"
+                        type="button"
+                >
+                    Registrar pedido
+                </button>
+
+                <p id="mensajePedido" class="mensaje-pedido"></p>
+
+            </section>
+
+            <!-- LISTADO DE PEDIDOS -->
+            <section class="panel-pedido">
+
+                <div class="panel-titulo">
+
+                    <h2>Pedidos registrados</h2>
+
+                    <p>
+                        Consulta y administra los pedidos del restaurante
+                    </p>
+
+                </div>
+
+                <!-- FILTROS -->
+                <div class="filtros-pedidos">
+
+                    <input
+                            type="text"
+                            id="buscarPedido"
+                            placeholder="Buscar pedido o mesa..."
+                    >
+
+                    <select id="filtroEstado">
+
+                        <option value="">
+                            Todos los estados
+                        </option>
+
+                        <option value="PENDIENTE">
+                            Pendientes
+                        </option>
+
+                        <option value="EN_PREPARACION">
+                            En preparación
+                        </option>
+
+                        <option value="LISTO">
+                            Listos
+                        </option>
+
+                        <option value="PAGADO">
+                            Pagados
+                        </option>
+
+                        <option value="CANCELADO">
+                            Cancelados
+                        </option>
+
+                    </select>
+
+                    <button
+                            id="btnActualizarPedidos"
+                            type="button"
+                    >
+                        Actualizar
+                    </button>
+
+                </div>
+
+                <!-- TABLA DE PEDIDOS -->
+                <div class="tabla-contenedor">
+
+                    <table class="tabla-pedidos">
+
+                        <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Mesa</th>
+                            <th>Mesero</th>
+                            <th>Fecha</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Detalles</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="pedidosBody">
+
+                        <tr>
+                            <td colspan="8">
+                                Cargando pedidos...
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="mensajeLista" class="mensaje-pedido"></p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="js/pedidos.js"></script>
+
+</body>
+</html>
+

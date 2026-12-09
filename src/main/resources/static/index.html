@@ -9,6 +9,7 @@
     <title>Donde Alfredo | Restaurante</title>
 
     <link rel="stylesheet" href="style/styles.css">
+    <link rel="stylesheet" href="style/botones.css">
 </head>
 
 <body>
@@ -33,15 +34,15 @@
                 <span>⌂</span> Inicio
             </a>
 
-            <a href="#" class="menu-link">
+            <a href="ventas.html" class="menu-link">
                 <span>▤</span> Ventas
             </a>
 
-            <a href="#" class="menu-link">
+            <a href="pedidos.html" class="menu-link">
                 <span>▣</span> Pedidos
             </a>
 
-            <a href="#" class="menu-link">
+            <a href="mesas.html" class="menu-link">
                 <span>♧</span> Mesas
             </a>
 
@@ -51,32 +52,38 @@
                 <span>◈</span> Productos
             </a>
 
-            <a href="#" class="menu-link">
+            <a href="clientes.html" class="menu-link">
                 <span>♙</span> Clientes
             </a>
 
-            <a href="#" class="menu-link">
+            <a href="facturacion.html" class="menu-link">
                 <span>▤</span> Facturación
             </a>
 
-            <a href="#" class="menu-link">
+            <a href="reportes.html" class="menu-link">
                 <span>▥</span> Reportes
             </a>
 
             <p class="menu-title">CONFIGURACIÓN</p>
 
-            <a href="#" class="menu-link">
+            <a href="usuarios.html" class="menu-link">
                 <span>⚙</span> Usuarios
             </a>
 
-            <a href="#" class="menu-link">
+            <a href="configuracion.html" class="menu-link">
                 <span>⚙</span> Configuración
             </a>
 
         </nav>
 
+        </nav>
+
+        <button class="menu-link btn-cerrar-sesion" onclick="cerrarSesion()">
+            <span>↪</span> Cerrar sesión
+        </button>
+
         <div class="sidebar-footer">
-            <span>✦ Tradición que se disfruta</span>
+
         </div>
 
     </aside>
@@ -97,8 +104,8 @@
                 <div class="admin-avatar">A</div>
 
                 <div>
-                    <strong>Administrador</strong>
-                    <span>Panel administrativo</span>
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <span id="rolUsuario">Rol</span>
                 </div>
             </div>
 

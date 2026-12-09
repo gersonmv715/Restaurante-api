@@ -4,11 +4,12 @@ package com.example.demo.service;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
+import java.util.Locale;
 
 import com.example.demo.exception.InvalidProductoDataException;
 import com.example.demo.entity.Producto;
 import com.example.demo.repository.ProductoRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.stereotype.Service;
 
 @Service
@@ -16,7 +17,6 @@ public class ProductoService {
 
     private final ProductoRepository productoRepository;
 
-    @Autowired
     public ProductoService(ProductoRepository productoRepository) {
         this.productoRepository = productoRepository;
     }
@@ -37,11 +37,26 @@ public class ProductoService {
                     "El precio debe ser mayor a 0.");
         }
 
-        if (producto.getCategoria() == null ||
-                !List.of("plato", "bebida", "postre")
-                        .contains(producto.getCategoria().toLowerCase())) {
+        if (producto.getCategoria() == null) {
             throw new InvalidProductoDataException(
-                    "La categoría debe ser plato, bebida o postre.");
+                    "La categoría es obligatoria.");
+        }
+
+        String categoria = producto.getCategoria()
+                .trim()
+                .toLowerCase(Locale.ROOT);
+
+        if (!List.of("plato", "bebida", "postre", "acompañantes")
+                .contains(categoria)) {
+            throw new InvalidProductoDataException(
+                    "La categoría debe ser plato, bebida, postre o acompañantes.");
+        }
+
+        producto.setNombre(producto.getNombre().trim());
+        producto.setCategoria(categoria);
+
+        if (producto.getDescripcion() != null) {
+            producto.setDescripcion(producto.getDescripcion().trim());
         }
 
         producto.setId(0);
@@ -97,7 +112,6 @@ public class ProductoService {
         updates.forEach((key, value) -> {
 
             switch (key) {
-
                 case "nombre":
                     producto.setNombre((String) value);
                     break;
@@ -133,3 +147,4 @@ public class ProductoService {
         productoRepository.deleteById(id);
     }
 }
+

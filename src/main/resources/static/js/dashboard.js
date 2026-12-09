@@ -1,5 +1,32 @@
 
-// Formato de moneda colombiana
+// =========================================
+// PROTECCIÓN DE SESIÓN
+// =========================================
+
+function verificarSesion() {
+    const token = sessionStorage.getItem("token");
+    const rol = sessionStorage.getItem("rolUsuario");
+
+    const rolesPermitidos = ["ADMIN", "COCINA", "MESEROS"];
+
+    if (!token || !rol) {
+        window.location.replace("login.html");
+        return false;
+    }
+
+    if (!rolesPermitidos.includes(rol.trim().toUpperCase())) {
+        sessionStorage.clear();
+        window.location.replace("login.html");
+        return false;
+    }
+
+    return true;
+}
+
+// =========================================
+// FORMATO DE MONEDA COLOMBIANA
+// =========================================
+
 function formatoMoneda(valor) {
     return new Intl.NumberFormat("es-CO", {
         style: "currency",
@@ -8,7 +35,10 @@ function formatoMoneda(valor) {
     }).format(valor);
 }
 
-// Fecha actual
+// =========================================
+// FECHA ACTUAL
+// =========================================
+
 function mostrarFecha() {
     const fecha = new Date();
 
@@ -27,8 +57,10 @@ function mostrarFecha() {
     }
 }
 
-// Datos iniciales de demostración
-// Después serán consultados desde Spring Boot.
+// =========================================
+// DATOS INICIALES DEL DASHBOARD
+// =========================================
+
 const datosDashboard = {
     ventas: 0,
     pedidos: 0,
@@ -39,7 +71,10 @@ const datosDashboard = {
     mesasReservadas: 0
 };
 
-// Actualizar estadísticas
+// =========================================
+// ACTUALIZAR ESTADÍSTICAS
+// =========================================
+
 function actualizarDashboard(datos) {
 
     document.getElementById("totalVentas").textContent =
@@ -64,11 +99,49 @@ function actualizarDashboard(datos) {
         datos.mesasReservadas;
 }
 
-// Inicializar Dashboard
+// =========================================
+// INICIALIZAR DASHBOARD
+// =========================================
+
 document.addEventListener("DOMContentLoaded", () => {
 
-    mostrarFecha();
+    if (!verificarSesion()) {
+        return;
+    }
+    // Mostrar información del usuario autenticado
+    const nombre = sessionStorage.getItem("nombreUsuario");
+    const rol = sessionStorage.getItem("rolUsuario");
 
+    document.getElementById("nombreUsuario").textContent = nombre || "Usuario";
+
+    const roles = {
+        ADMIN: "Administrador",
+        COCINA: "Personal de cocina",
+        MESEROS: "Mesero"
+    };
+
+    document.getElementById("rolUsuario").textContent =
+        roles[rol?.toUpperCase()] || "Usuario";
+
+    mostrarFecha();
     actualizarDashboard(datosDashboard);
 
 });
+
+function cerrarSesion() {
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("nombreUsuario");
+    sessionStorage.removeItem("correoUsuario");
+    sessionStorage.removeItem("rolUsuario");
+
+    window.location.replace("login.html");
+}
+
+function cerrarSesion() {
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("nombreUsuario");
+    sessionStorage.removeItem("correoUsuario");
+    sessionStorage.removeItem("rolUsuario");
+
+    window.location.replace("login.html");
+}

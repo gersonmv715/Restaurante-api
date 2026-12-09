@@ -1,0 +1,240 @@
+
+/* =========================================
+   SISTEMA GLOBAL DE BOTONES
+   DONDE ALFREDO
+========================================= */
+
+:root {
+    --btn-green: #087b43;
+    --btn-green-hover: #10a65c;
+    --btn-green-bright: #20d47a;
+
+    --btn-gold: #d8a83e;
+    --btn-gold-hover: #f0c96d;
+
+    --btn-red: #a83232;
+    --btn-red-hover: #d94444;
+
+    --btn-blue: #245b83;
+    --btn-blue-hover: #3175a5;
+
+    --btn-dark: #26372c;
+    --btn-dark-hover: #354b3b;
+
+    --btn-radius: 9px;
+}
+
+/* BASE GENERAL */
+
+:where(
+    button,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    .btn
+) {
+    font-family: inherit;
+    font-weight: 650;
+    border-radius: var(--btn-radius);
+    cursor: pointer;
+    transition:
+            background 0.2s ease,
+            color 0.2s ease,
+            border-color 0.2s ease,
+            box-shadow 0.2s ease,
+            transform 0.2s ease;
+}
+
+/* INTERACCIÓN */
+
+:where(
+    button,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    .btn
+):not(:disabled):active {
+    transform: scale(0.97);
+}
+
+:where(
+    button,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    .btn
+):focus-visible {
+    outline: 2px solid var(--green-bright);
+    outline-offset: 3px;
+}
+
+:where(
+    button,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    .btn
+):disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* BOTÓN PRINCIPAL */
+
+.btn-primary,
+.boton-principal {
+    background: var(--btn-green);
+    color: white;
+    border: 1px solid var(--btn-green);
+}
+
+.btn-primary:hover,
+.boton-principal:hover {
+    background: var(--btn-green-hover);
+    border-color: var(--btn-green-hover);
+    box-shadow: 0 5px 15px rgba(16,166,92,0.22);
+    transform: translateY(-2px);
+}
+
+/* BOTÓN SECUNDARIO */
+
+.btn-secondary,
+.boton-secundario {
+    background: var(--btn-dark);
+    color: white;
+    border: 1px solid #405346;
+}
+
+.btn-secondary:hover,
+.boton-secundario:hover {
+    background: var(--btn-dark-hover);
+}
+
+/* BOTÓN DE ELIMINAR */
+
+.btn-danger,
+.boton-eliminar {
+    background: var(--btn-red);
+    color: white;
+    border: 1px solid var(--btn-red);
+}
+
+.btn-danger:hover,
+.boton-eliminar:hover {
+    background: var(--btn-red-hover);
+    box-shadow: 0 4px 12px rgba(217,68,68,0.2);
+}
+
+/* BOTÓN DE CONSULTA */
+
+.btn-info,
+.boton-info {
+    background: var(--btn-blue);
+    color: white;
+    border: 1px solid var(--btn-blue);
+}
+
+.btn-info:hover,
+.boton-info:hover {
+    background: var(--btn-blue-hover);
+}
+
+/* BOTÓN DORADO */
+
+.btn-gold,
+.boton-dorado {
+    background: linear-gradient(135deg, #c49a43, #f0c96d);
+    color: #17201c;
+    border: 1px solid var(--btn-gold);
+}
+
+.btn-gold:hover,
+.boton-dorado:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+/* TAMAÑOS */
+
+.btn-small {
+    padding: 7px 12px;
+    font-size: 11px;
+}
+
+.btn-medium {
+    padding: 10px 17px;
+    font-size: 13px;
+}
+
+.btn-large {
+    padding: 13px 22px;
+    font-size: 14px;
+}
+
+/* GRUPOS DE BOTONES */
+
+.grupo-botones {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ACCIONES DE TABLAS */
+
+.btn-editar,
+.btn-estado,
+.btn-eliminar {
+    min-height: 34px;
+    padding: 8px 13px;
+    margin: 3px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* BOTÓN CERRAR SESIÓN */
+
+.btn-cerrar-sesion {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 10px 12px;
+}
+
+.btn-cerrar-sesion:hover {
+    color: var(--gold-light);
+    background: rgba(216,168,62,0.08);
+}
+
+/* BOTÓN CERRAR MODALES */
+
+.btn-cerrar {
+    background: transparent;
+    border: none;
+    color: var(--gold-light);
+}
+
+.btn-cerrar:hover {
+    color: white;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .grupo-botones {
+        gap: 8px;
+    }
+
+    .btn-large {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(button, .btn) {
+        transition: none;
+    }
+}

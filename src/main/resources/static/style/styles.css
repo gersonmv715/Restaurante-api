@@ -874,3 +874,598 @@ a {
 .btn-guardar:hover {
     background: var(--green-light);
 }
+
+/* MOSTRAR MODAL DE PRODUCTOS */
+.modal-producto.activo {
+    display: flex;
+}
+
+
+/* =========================================
+   LOGIN - DONDE ALFREDO
+========================================= */
+
+.login-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+
+    background:
+            radial-gradient(circle at 15% 20%, rgba(193, 151, 74, 0.12), transparent 35%),
+            radial-gradient(circle at 85% 80%, rgba(15, 218, 181, 0.08), transparent 35%),
+            linear-gradient(135deg, #101a13, #17251a 55%, #0c130e);
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decoración de fondo */
+
+.login-container::before,
+.login-container::after {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border: 1px solid rgba(207, 171, 105, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.login-container::before {
+    top: -150px;
+    left: -120px;
+}
+
+.login-container::after {
+    bottom: -170px;
+    right: -120px;
+}
+
+/* TARJETA PRINCIPAL */
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 45px 40px;
+
+    background: linear-gradient(
+            145deg,
+            rgba(35, 49, 37, 0.98),
+            rgba(20, 32, 23, 0.99)
+    );
+
+    border: 1px solid rgba(207, 171, 105, 0.4);
+    border-radius: 18px;
+
+    box-shadow:
+            0 25px 70px rgba(0, 0, 0, 0.45),
+            inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    position: relative;
+    z-index: 1;
+}
+
+/* ENCABEZADO */
+
+.login-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-header h1 {
+    color: #d6b46f;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+}
+
+.login-header > p {
+    color: #b9a989;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 35px;
+}
+
+.login-header h2 {
+    color: #f4eee0;
+    font-size: 28px;
+    margin-bottom: 9px;
+    font-weight: 600;
+}
+
+.login-header span {
+    color: #a7ad9f;
+    font-size: 13px;
+}
+
+/* FORMULARIO */
+
+#formLogin {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.login-card .campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.login-card .campo-formulario label {
+    color: #d8c9a6;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.login-card .campo-formulario input {
+    width: 100%;
+    padding: 15px 16px;
+
+    background: #101b13;
+    border: 1px solid #435342;
+    border-radius: 9px;
+
+    color: #f5f0e5;
+    font-size: 14px;
+
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.login-card .campo-formulario input::placeholder {
+    color: #788477;
+}
+
+.login-card .campo-formulario input:focus {
+    border-color: #d6b46f;
+    box-shadow: 0 0 0 3px rgba(214, 180, 111, 0.12);
+}
+
+/* BOTÓN */
+
+#btnLogin {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+
+    background: linear-gradient(135deg, #c5a15e, #e0c27f);
+    border: none;
+    border-radius: 9px;
+
+    color: #17251a;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#btnLogin:hover {
+    background: linear-gradient(135deg, #dfbf7b, #f0d89e);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(214, 180, 111, 0.2);
+}
+
+#btnLogin:active {
+    transform: scale(0.98);
+}
+
+#btnLogin:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* MENSAJES */
+
+#mensajeLogin {
+    min-height: 18px;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 35px 23px;
+    }
+
+    .login-header h1 {
+        font-size: 24px;
+    }
+
+    .login-header h2 {
+        font-size: 24px;
+    }
+}
+
+
+/* =========================================
+   ESTRUCTURA COMPATIBLE CON EL DASHBOARD
+========================================= */
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.dashboard-container .main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* =========================================
+   PERFIL DEL USUARIO
+========================================= */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-profile strong {
+    display: block;
+    color: var(--white);
+    font-size: 13px;
+}
+
+.user-profile span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* =========================================
+   BOTÓN CERRAR SESIÓN
+========================================= */
+
+.btn-cerrar-sesion {
+    width: 100%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+}
+
+/* =========================================
+   GESTIÓN DE USUARIOS
+========================================= */
+
+.content-section {
+    padding: 30px 35px;
+}
+
+/* ENCABEZADO DEL MÓDULO */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.section-header h2 {
+    color: var(--gold-light);
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.section-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* BOTÓN NUEVO USUARIO */
+
+#btnNuevoUsuario {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #17201c;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+    white-space: nowrap;
+}
+
+#btnNuevoUsuario:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(216, 168, 62, 0.18);
+}
+
+/* =========================================
+   TARJETAS DE ESTADÍSTICAS
+========================================= */
+
+.content-section .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin: 0 0 30px;
+}
+
+.content-section .stat-card {
+    display: block;
+    min-width: 0;
+    background: linear-gradient(145deg, var(--panel-light), var(--panel));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px;
+    transition: 0.25s;
+}
+
+.content-section .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+}
+
+.content-section .stat-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.content-section .stat-card h2 {
+    color: var(--gold-light);
+    font-size: 32px;
+    margin-top: 12px;
+}
+
+/* =========================================
+   TABLA DE USUARIOS
+========================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.table-container table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+.table-container thead {
+    background: var(--panel-light);
+}
+
+.table-container th {
+    color: var(--gold-light);
+    text-align: left;
+    padding: 17px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+}
+
+.table-container td {
+    color: var(--text);
+    padding: 16px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(216, 168, 62, 0.10);
+}
+
+.table-container tbody tr {
+    transition: background 0.2s;
+}
+
+.table-container tbody tr:hover {
+    background: rgba(32, 212, 122, 0.05);
+}
+
+.table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* BOTONES DE ACCIONES */
+
+.table-container td button {
+    background: transparent;
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+    padding: 8px 13px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.table-container td button:hover {
+    background: var(--gold);
+    color: #17201c;
+}
+
+/* MENSAJES */
+
+#mensajeUsuarios {
+    min-height: 20px;
+    margin-top: 18px;
+    color: var(--gold-light);
+    font-size: 13px;
+}
+
+/* =========================================
+   RESPONSIVE - TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .content-section {
+        padding: 25px;
+    }
+
+    .content-section .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE - CELULARES
+========================================= */
+
+@media (max-width: 750px) {
+
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .dashboard-container .sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .content-section {
+        padding: 18px;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .content-section .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .topbar {
+        padding: 15px 18px;
+        height: auto;
+        min-height: 75px;
+        gap: 12px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE - PANTALLAS PEQUEÑAS
+========================================= */
+
+@media (max-width: 480px) {
+
+    .content-section {
+        padding: 14px;
+    }
+
+    .content-section .stat-card {
+        padding: 18px;
+    }
+
+    .content-section .stat-card h2 {
+        font-size: 27px;
+    }
+
+    #btnNuevoUsuario {
+        width: 100%;
+    }
+
+}
+
+/* =========================================
+   BOTONES DE ACCIONES - PRODUCTOS
+========================================= */
+
+.btn-editar,
+.btn-estado,
+.btn-eliminar {
+    border: none;
+    padding: 9px 13px;
+    margin: 3px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    color: #ffffff;
+}
+
+/* EDITAR */
+.btn-editar {
+    background: #087b43;
+}
+
+.btn-editar:hover {
+    background: #10a65c;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(16, 166, 92, 0.25);
+}
+
+/* DISPONIBILIDAD */
+.btn-estado {
+    background: #b88725;
+    color: #101710;
+}
+
+.btn-estado:hover {
+    background: #f0c96d;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(216, 168, 62, 0.25);
+}
+
+/* ELIMINAR */
+.btn-eliminar {
+    background: #a83232;
+}
+
+.btn-eliminar:hover {
+    background: #d94444;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(217, 68, 68, 0.25);
+}
+
+/* ESTADO DESHABILITADO */
+.btn-editar:disabled,
+.btn-estado:disabled,
+.btn-eliminar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* CONTENEDOR DE ACCIONES */
+#listaProductos td:last-child {
+    white-space: nowrap;
+    min-width: 230px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 750px) {
+    #listaProductos td:last-child {
+        white-space: normal;
+        min-width: 150px;
+    }
+
+    .btn-editar,
+    .btn-estado,
+    .btn-eliminar {
+        padding: 8px 10px;
+        margin: 2px;
+        font-size: 11px;
+    }
+}
+
